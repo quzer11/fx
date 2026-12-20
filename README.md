@@ -20,7 +20,7 @@
 - 真实街道底图需联网。点击价格或圆点即可查看详情。圆点固定在对应经纬度，平移时不会自动挪动或聚合。标注密集时只收起部分价格，放大或选中后可查看。点击“价格”可切换显示。
 - 实心点为小区参考点，空心点为周边估算位置，详情中另有标记。多个分期可能共用门牌。导航时请用详情里的高德地址搜索核对楼栋和出入口。点位不能用于确定产权界线或学区。
 - 放大街道时自动隐藏内环高架和中环路的轮廓。环线仅描出可用的道路片段，跨江桥隧和部分路段可能缺失。区域标签沿用房源资料。
-- 地图采用 [Leaflet 1.9.4](https://leafletjs.com/) 和标准 Web Mercator 投影。街道瓦片、环线和部分地标数据 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，路网数据遵循 ODbL。环线路段取自 [shanghai-price-map 的 OSM 道路提取数据](https://github.com/evandage/shanghai-price-map/blob/main/data/ring_roads.json)。部分位置参考 [Mapcarta](https://mapcarta.com/zh/)、高德地点、[太平洋房屋小区资料索引](https://github.com/traderwts/huzhai-atlas/blob/main/website/data/locations.md)、[链家小区历史数据](https://github.com/springga/shanghai-houseprice)及各项目公开资料。具体链接见小区详情。
+- 地图采用 [Leaflet 1.9.4](https://leafletjs.com/) 和标准 Web Mercator 投影。街道瓦片、环线和部分地标数据 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，路网数据遵循 ODbL。环线路段取自 [shanghai-price-map 的 OSM 道路提取数据](https://github.com/evandage/shanghai-price-map/blob/main/data/ring_roads.json)。部分小区参考点基于 OpenStreetMap 的同名小区标注和街区位置，其余参考 [Mapcarta](https://mapcarta.com/zh/)、高德地点、[太平洋房屋小区资料索引](https://github.com/traderwts/huzhai-atlas/blob/main/website/data/locations.md)、[链家小区历史数据](https://github.com/springga/shanghai-houseprice)及各项目公开资料。具体链接见小区详情。
 
 ## 维护
 
