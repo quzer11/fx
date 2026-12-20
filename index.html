@@ -6,16 +6,67 @@
 <meta name="theme-color" content="#123e39">
 <meta name="description" content="按区域、面积和挂牌总价探索上海中环内三房，查看小区、户型、地铁和原始报价。">
 <title>上海三房地图 · FX</title>
+<link rel="stylesheet" href="./vendor/leaflet.css">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#162f31;background:#fff;--ink:#143d3b;--light:#657c7d;--accent:#007967;--line:#e1e8e6;--green:#007c6b;--purple:#4f5aaa;--orange:#b45425;--paper:#f3f7f6;font-variant-numeric:tabular-nums}
 body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}button,input,select{color:inherit;font:inherit;border:0;background:none}button,a,select{cursor:pointer;touch-action:manipulation}button{padding:0}button,select,.pill,.search,.brand,.key,a.btn,.row{display:inline-flex;align-items:center;justify-content:center;gap:7px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #2f9982;outline-offset:-2px}svg.ico{height:18px;width:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}h1,h2,h3,p{margin:0}small{font-weight:500;font-size:.65em}header,.bar,.line,.spread{display:flex;align-items:center;gap:10px}header{padding:15px 26px;gap:20px;background:#123e39;color:white}h1{font-size:21px;font-weight:650;letter-spacing:1px}.brand{gap:11px;white-space:nowrap}.logo{width:36px;height:36px}.push{margin-left:auto}.tagline{font-size:13px;color:#c6dfd7;border-left:1px solid #ffffff38;padding-left:20px}.date{color:#c6dfd7;font-size:12px;letter-spacing:.6px}.headbtn{font-size:13px;min-height:34px;color:white;border-radius:9px;padding:6px 10px;background:#ffffff12}.headbtn:hover,.headbtn.on{background:#ffffff26}.bar{padding:13px 24px;box-shadow:0 2px 6px #163e3c08;z-index:5;border-bottom:1px solid var(--line);flex-shrink:0;overflow-x:auto;scrollbar-width:thin}.search{padding:0 12px;border-radius:10px;border:1px solid var(--line);color:#7e9291;height:37px;min-width:190px;max-width:328px;flex:1;justify-content:flex-start}.search input{width:100%;min-width:104px;padding:3px 0;outline:none;color:var(--ink)}.search:focus-within{border-color:var(--accent)}.bar>*{white-space:nowrap}.bar select,.pill{font-size:13px;border:1px solid #dbe4e2;background:white;height:36px;border-radius:9px;padding:0 11px}.bar select{padding-right:6px;max-width:140px}.pill:hover,.bar select:hover,.on.pill,.bar select.on{background:#e4f5ed;color:#006353;border-color:#96cbb7}.pill.on{font-weight:650}.reset{color:#526c6b;font-size:13px;min-height:34px;min-width:60px}.reset .ico{width:15px}
 main{position:relative;display:flex;flex:1;min-height:0}aside{flex:none;position:relative;width:clamp(350px,31vw,448px);display:flex;flex-direction:column;border-right:1px solid #cad9d4;z-index:3;background:#fff;box-shadow:3px 0 14px #17382c08}#list{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cddad7 transparent;flex:1}#summary{padding:16px 21px;border-bottom:1px solid var(--line)}.spread{justify-content:space-between}.sub{font-size:12px;color:#617675}.count{font-size:17px;font-weight:650}#sort{font-size:12px;max-width:110px;color:#536a69}.item{position:relative;border-bottom:1px solid var(--line);transition:background .12s}.item:hover,.item.hot{background:#f3faf7}.card{display:block;width:100%;text-align:left;padding:17px 21px}.card h3{display:flex;align-items:center;gap:8px;padding-right:27px;font-size:17px;font-weight:650;line-height:1.4}.num{font-size:11px;font-weight:650;border-radius:6px;padding:3px 5px;line-height:1.25;color:var(--color);background:color-mix(in srgb,var(--color) 10%,white)}.star{height:33px;width:33px;border-radius:50%;color:#79908f}.item .star{position:absolute;right:13px;top:11px}.star:hover,.star.on{background:#fff4df;color:#b4640f}.star.on svg,.headbtn.on svg{fill:currentColor}.brief{margin-top:7px;color:#59706f;font-size:13px}.money{font-size:23px;font-weight:700;letter-spacing:-.7px;line-height:1.25;color:var(--color);white-space:nowrap}.money small{font-size:13px;margin-left:3px}.card .spread{margin-top:12px;align-items:baseline;gap:6px}.card .layout{font-weight:550;font-size:14px}.card .sub{margin-top:5px}.bottom{padding:10px 20px;font-size:12px;color:#617675;background:#fafcfb;border-top:1px solid var(--line)}.empty{padding:42px 18px;text-align:center;color:#596d6d}.empty button{margin-top:16px}
-#map{position:relative;flex:1;min-width:0;isolation:isolate;overflow:hidden;background:#f2f2ea;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#map.drag{cursor:grabbing}.layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}#world{position:absolute;transform-origin:0 0;overflow:visible;width:1px;height:1px}#tiles img{position:absolute;display:block;border:0;opacity:0;transition:opacity .18s}#tiles.street{filter:saturate(.58)}#dots{pointer-events:none}.marker{position:absolute;padding:4px 9px;border-radius:16px;font-weight:670;white-space:nowrap;font-size:13px;background:var(--color);color:#fff;line-height:18px;border:1.75px solid #fff;box-shadow:0 2px 6px #17383235;transform:translate(-50%,-50%);gap:4px;pointer-events:auto;min-width:61px}.marker small{font-size:10px;font-weight:500}.marker.active,.marker.hot,.marker:hover,.marker:focus-visible{z-index:4;background:#143530;outline:3px solid #fff9}.marker.active{outline:3px solid #f6bf54}.marker:focus-visible{outline-color:#ffcd53}.marker b{font-size:10px;color:#ffe09c}.pinlabel{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:600;color:#173c36;background:#fff;padding:5px 9px;border-radius:6px;box-shadow:0 2px 9px #18352c29;visibility:hidden;pointer-events:none}.marker.hot .pinlabel,.marker:hover .pinlabel,.marker.active .pinlabel,.marker:focus .pinlabel{visibility:visible}
+#map{position:relative;flex:1;min-width:0;isolation:isolate;overflow:hidden;background:#e7efeb;user-select:none;-webkit-user-select:none}
+#canvas{position:absolute;inset:0;z-index:0;background:#e5ece8;font-family:inherit;font-variant-numeric:tabular-nums}
+#canvas .leaflet-tile-pane{filter:saturate(.51) brightness(1.04)}
+#canvas .leaflet-control-scale-line{margin:0;padding:2px 4px;color:#304f4a;background:#ffffffe0;border:2px solid #4a635f;border-top:none;font-size:10px;font-weight:600}
+#canvas .leaflet-control-scale{margin:0 0 4px 16px}
+#canvas:focus-visible{outline:2px solid #007967}
+.geo-pin{--color:#167c70;display:block;border:0;background:transparent;outline:0!important}
+.geo-pin .dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:13px;height:13px;background:var(--color);border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px #143d3b66,0 0 0 1px #16383130}
+.geo-pin.rough .dot{background:white;border:3px solid var(--color);box-shadow:0 0 0 1.5px white,0 1px 5px #143d3b66}
+.marker,.pinlabel{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;line-height:1.25;display:flex;align-items:center;justify-content:center}
+.marker{bottom:calc(50% + 8px);gap:2px;font-size:13px;font-weight:700;min-width:60px;padding:4px 8px;border-radius:10px;color:white;background:var(--color);border:1.5px solid white;box-shadow:0 1px 6px #17383245}
+.marker:after{content:'';position:absolute;bottom:-4px;left:50%;width:8px;height:8px;background:inherit;transform:translateX(-50%) rotate(45deg);z-index:-1}
+.marker small{font-size:10px;font-weight:500}
+.marker b{color:#ffe5a9;font-size:11px}
+.pinlabel{bottom:calc(100% + 6px);font-size:12px;font-weight:600;color:#153c36;background:white;border-radius:7px;box-shadow:0 1px 9px #14352f3b;padding:6px 9px;display:none;pointer-events:none}
+.geo-pin.compact .marker{display:none}
+.geo-pin:is(.active,.hot,:focus-visible){z-index:10000!important}
+.geo-pin:is(.active,.hot,:focus-visible) .marker{display:flex;background:#123e39}
+.geo-pin:is(.active,.hot,:focus-visible) .pinlabel{display:block}
+.geo-pin:is(.active,.hot,:focus-visible) .dot{box-shadow:0 0 0 4px #f8c44eaa,0 1px 7px #143d3b66}
+.geo-pin.active .marker{border-color:#f9c655}
+@media(hover:hover){.geo-pin:hover{z-index:11000!important}.geo-pin:hover .marker{display:flex;background:#123e39}.geo-pin:hover .pinlabel{display:block}}
+#maperror{left:50%;top:65px;transform:translateX(-50%);font-size:13px;width:max-content;max-width:90%;padding:9px 14px;text-align:center;color:#153b32;z-index:9}
+#retry{color:#00705b;font-weight:600;padding:2px 4px;margin-left:5px}
+#labels .ico{width:15px;height:15px}
+#rings::before,#rings::after{content:'';width:13px;height:3px;border-radius:2px;background:#ca6533}
+#rings::after{background:#067f77}
+#rings:not(.on):before,#rings:not(.on):after{background:#abc0bb}
+#credit a{color:#2e6057}
+.flat{color:#046e5f;display:flex;font-size:12px;gap:5px;align-items:center;margin-top:10px;justify-content:space-between;line-height:1.55}
+.flat span{border-radius:6px;background:#eef6f2;padding:5px 8px}.flat.near span{background:#ffefd9;color:#8c461b}
+#locate{white-space:nowrap;font-size:13px;font-weight:600;min-height:32px;gap:4px}
+#locate .ico{width:16px;height:16px}
+.neighbours{padding:10px 0 1px;font-size:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.neighbours button{font-size:12px;border-radius:6px;background:#f0f7f4;color:#075e50;padding:6px 8px}
+@media(max-width:760px){
+ #canvas .leaflet-control-scale{margin-left:9px}
+ .marker{font-size:12px;min-width:53px;padding:4px 6px}
+ .marker small{font-size:10px}
+ .selected .north{display:none}
+ .selected .tools{font-size:11px;transform-origin:top left;transform:scale(.9)}
+ .selected .tools button{padding:6px}
+}
+@media(max-height:605px) and (max-width:760px){
+ .selected .tools,.selected #canvas .leaflet-control-scale{display:none}
+ main.selected .zoom{display:flex;bottom:19px;right:5px}
+ main.selected .zoom button{height:31px;width:32px}
+}
+#map .approxkey i{background:white;border:2px solid #697f7a;box-shadow:0 0 0 1px #fff}
+@media(max-width:760px){#map .legend{max-width:calc(100% - 16px);gap:8px}#map .approxkey{font-size:10px}}
+@media(max-width:355px){#map .legend{gap:6px;font-size:10px}#map .approxkey{font-size:0;gap:0}#map .approxkey:after{content:'约略';font-size:10px;margin-left:3px}}
 .float{border:1px solid #19382f14;border-radius:12px;background:#fffffff5;box-shadow:0 2px 10px #2e42351c;position:absolute;z-index:6}.tools{top:16px;left:16px;display:flex;gap:3px;padding:4px}.tools button{font-size:12px;font-weight:600;border-radius:8px;padding:7px 11px;color:#56716e}.tools button.on{background:#e0f0e9;color:#0a604e}.legend{bottom:26px;left:16px;padding:10px 14px;display:flex;gap:13px;font-size:12px;align-items:center;flex-wrap:wrap}.key i{width:9px;height:9px;background:var(--color);border-radius:50%}.zoom{right:16px;bottom:30px;display:grid;overflow:hidden}.zoom button{height:41px;width:41px;color:var(--ink)}.zoom button+button{border-top:1px solid var(--line)}.zoom button:hover{background:var(--paper)}.attrib{position:absolute;right:0;bottom:0;font-size:11px;background:#ffffffed;color:#4e6461;padding:1px 6px;z-index:7}.north{position:absolute;top:16px;right:20px;font:bold 11px Arial;color:#486460;text-align:center;pointer-events:none}.north svg{display:block;width:23px;margin-top:2px}.noteMap{font-size:11px;color:#657b73}.mobile{display:none}
 #detail{position:absolute;inset:0;z-index:5;background:#fff;overflow-y:auto;overscroll-behavior:contain}.dtop{position:sticky;top:0;background:white;z-index:1;padding:12px 20px;border-bottom:1px solid var(--line)}.dtop button{min-height:33px}.detailBody{padding:22px}.detailBody h2{font-size:23px;line-height:1.35;margin-bottom:7px}.addr{font-size:13px;color:#56716e;line-height:1.75}.ok{background:#e6f5ed;color:#0b6657}.warn{background:#fcf0e6;color:#a55221}.badge{display:inline-block;border-radius:6px;font-size:12px;padding:3px 7px;margin:6px 5px 3px 0}.txt{font-size:14px;line-height:1.85;margin-top:12px;color:#405b56}.detailBody h3{font-size:15px;margin:20px 0 10px}.offer{padding:15px 15px 12px;margin:8px 0;border:1px solid #dce5e1;border-radius:12px}.offer .money{font-size:26px}.offer .line{margin:9px 0 5px;font-weight:600}.offer .spread{flex-wrap:wrap;align-items:baseline}.priceLink{border-top:1px solid var(--line);padding-top:10px;margin-top:11px;font-size:12px}.quick{display:flex;gap:8px;margin-top:14px}a.btn,button.btn{font-size:13px;border-radius:9px;padding:10px 11px;background:#eaf4ee;color:var(--ink);flex:1;white-space:nowrap}a.btn:first-child,.solid{background:var(--accent);color:white}.refs{padding:10px 0;font-size:13px;display:flex;gap:15px;flex-wrap:wrap}.footnote{color:#6b7e7b;font-size:12px;margin:13px 0;line-height:1.8}.soft{background:var(--paper);padding:13px;border-radius:10px}.hint{position:fixed;bottom:72px;background:#143d3b;color:white;border-radius:10px;padding:10px 15px;left:50%;transform:translateX(-50%);z-index:30;max-width:90vw;box-shadow:0 3px 18px #193c3333}.smallbtn{font-size:12px}
 dialog{max-width:min(470px,90vw);border:0;border-radius:18px;padding:24px;box-shadow:0 20px 90px #143d3b33;max-height:82dvh;color:#173936}dialog::backdrop{background:#10262566}dialog p{margin-top:14px;font-size:14px;line-height:1.85;color:#405b56}dialog h2{font-size:20px}dialog button{width:33px;height:33px}dialog p strong{color:#163839}.close{border-radius:18px;background:#eff5f2}.extra{font-size:12px;font-weight:500;padding-left:6px}.sw{width:1px;height:1px;position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 @media(max-width:1120px){.tagline{display:none}.bar{padding:11px 14px;gap:7px}.bar select,.pill{padding:0 8px}.search{min-width:165px}.date{white-space:nowrap}.bar{scrollbar-width:none}}
-@media(max-width:760px){header{padding:10px 13px;gap:7px}.brand{gap:7px}h1{font-size:18px}.logo{width:30px;height:30px}.date,.noPhone{display:none}.headbtn{font-size:12px;padding:5px 8px;gap:5px}.bar{padding:9px 12px;align-items:center}.bar select,.pill,.search{height:33px;font-size:12px}.search{min-width:146px;max-width:180px;padding:0 8px}.search input{font-size:16px;transform:scale(.8);transform-origin:left center;min-width:133px;margin-right:-24px}.mobile{display:inline-flex}main{display:block}#map,aside{width:100%;height:100%;position:absolute;inset:0}aside{display:none}main.showlist aside{display:flex}main.selected aside{display:block;position:absolute;top:auto;bottom:0;height:56%;border-radius:19px 19px 0 0;overflow:hidden;box-shadow:0 -6px 22px #17372d20;z-index:9}main.selected #map{height:calc(44% + 12px)}main.selected .legend,main.selected .attrib,main.selected .switch{display:none}.switch{position:absolute;bottom:calc(63px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;padding:11px 18px;border-radius:25px;font-size:13px;font-weight:600;white-space:nowrap;background:#123e39;color:white;box-shadow:0 4px 12px #123e3940}.showlist .switch{bottom:calc(23px + env(safe-area-inset-bottom))}.showlist #list{padding-bottom:75px}.legend{font-size:11px;gap:10px;padding:7px 9px;left:9px;bottom:24px}.key{gap:4px}.tools{left:10px;top:10px}.tools button{font-size:11px;padding:6px 9px}.zoom{bottom:74px;right:11px}.zoom button{width:36px;height:36px}.selected .zoom{bottom:22px}.dtop{padding:6px 16px}.detailBody{padding:15px 17px 28px}.detailBody h2{font-size:20px}.detailBody h3{margin-top:12px}.marker{font-size:12px;padding:3px 6px;min-width:54px}.marker small{font-size:9px}.cluster{background:#193f3a;outline:3px solid #468b7733}.marker{gap:2px}.marker b{position:absolute;top:-8px;right:0;font-size:14px;color:#ffcb57;text-shadow:0 0 2px #5c4a13}.north{right:14px;top:13px}.hint{width:max-content}.bottom{display:none}.txt{font-size:13px}.attrib{font-size:10px}}
+@media(max-width:760px){header{padding:10px 13px;gap:7px}.brand{gap:7px}h1{font-size:18px}.logo{width:30px;height:30px}.date,.noPhone{display:none}.headbtn{font-size:12px;padding:5px 8px;gap:5px}.bar{padding:9px 12px;align-items:center}.bar select,.pill,.search{height:33px;font-size:12px}.search{min-width:146px;max-width:180px;padding:0 8px}.search input{font-size:16px;transform:scale(.8);transform-origin:left center;min-width:133px;margin-right:-24px}.mobile{display:inline-flex}main{display:block}#map,aside{width:100%;height:100%;position:absolute;inset:0}aside{display:none}main.showlist aside{display:flex}main.selected aside{display:block;position:absolute;top:auto;bottom:0;height:56%;border-radius:19px 19px 0 0;overflow:hidden;box-shadow:0 -6px 22px #17372d20;z-index:9}main.selected #map{height:44%}main.selected .legend,main.selected .switch{display:none}.switch{position:absolute;bottom:calc(63px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;padding:11px 18px;border-radius:25px;font-size:13px;font-weight:600;white-space:nowrap;background:#123e39;color:white;box-shadow:0 4px 12px #123e3940}.showlist .switch{bottom:calc(23px + env(safe-area-inset-bottom))}.showlist #list{padding-bottom:75px}.legend{font-size:11px;gap:10px;padding:7px 9px;left:9px;bottom:24px}.key{gap:4px}.tools{left:10px;top:10px}.tools button{font-size:11px;padding:6px 9px}.zoom{bottom:74px;right:11px}.zoom button{width:36px;height:36px}.selected .zoom{bottom:22px}.dtop{padding:6px 16px}.detailBody{padding:15px 17px 28px}.detailBody h2{font-size:20px}.detailBody h3{margin-top:12px}.north{right:14px;top:13px}.hint{width:max-content}.bottom{display:none}.txt{font-size:13px}.attrib{font-size:10px}}
 [hidden]{display:none!important}
 </style></head>
 <body>
@@ -26,1209 +77,36 @@ dialog{max-width:min(470px,90vw);border:0;border-radius:18px;padding:24px;box-sh
 <select id="size" aria-label="最低建筑面积"><option value="110">110㎡ 以上</option><option value="120">120㎡ 以上</option><option value="130">130㎡ 以上</option><option value="140">140㎡ 以上</option></select>
 <button class="pill" id="preferred" aria-pressed="false">优先匹配</button><button class="pill" id="two" aria-pressed="false">双卫</button><button class="pill" id="young" aria-pressed="false">2016 年起</button><button class="pill" id="inner" aria-pressed="false">内环内</button><button id="clear" class="reset"><i data-i="refresh"></i>重置</button></div>
 <main id="main"><aside aria-label="小区列表和详情"><div id="summary" class="spread"><div><div id="count" class="count" aria-live="polite"></div><div class="sub" id="filtermsg"></div></div><select id="sort" aria-label="排序"><option value="match">匹配度优先</option><option value="price">总价从低到高</option><option value="unit">单价从低到高</option><option value="area">面积从大到小</option><option value="recent">楼龄从新到旧</option></select></div><div id="list"></div><div class="bottom">公开报价样本，非实时成交价。点击小区核对原始房源。</div><section id="detail" hidden></section></aside>
-<div id="map" role="region" aria-label="上海小区分布图，可用方向键平移，加减号缩放" tabindex="0">
-<div id="base" class="layer"><svg id="world" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M383 246 Q384 263 396 272 L414 285 Q418 290 426 291 L452 298 L473 308 Q481 312 493 314 L509 310 Q514 308 518 303 L534 292 Q547 284 557 280 L574 275 Q590 269 593 251 L592 221 Q593 212 585 197 L565 165 Q558 154 547 154 L517 151 L486 145 Q474 143 462 141 L438 141 Q418 140 409 153 L400 166 Q389 183 385 198 L383 220Z" fill="#e5ede3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M411 233 Q414 245 425 253 L441 259 L462 264 L471 267 Q485 272 493 274 L509 282 Q520 288 526 278 L536 265 L541 257 L550 247 Q559 239 555 229 L552 209 Q548 200 537 198 L510 202 L499 208 L492 205 L475 193 L459 182 Q449 178 437 182 Q424 186 420 197 L413 213 Q409 223 411 233Z" fill="#f2f2e8" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M300 205L346 208L387 212L411 216L438 220L455 225L472 228L489 231 M330 179L391 185L410 188L426 191L449 204L470 217L482 220L499 224 M310 256L344 251L382 243L410 238L428 232L443 229L464 229L483 232" fill="none" stroke="#fcfcf8" stroke-width="0.81" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M341 284L383 256L400 253L415 242L432 235L450 231L471 225L493 218 M345 293L386 271L408 258L437 245L466 244L484 241 M360 156L399 164L428 169L450 181L469 199L484 214L486 235L475 250L468 264L464 284L462 317 L449 362" fill="none" stroke="#fcfcf8" stroke-width="0.81" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M419 320L435 293L445 271L449 251L446 230L441 215L434 199L429 184L426 163L410 137L393 117 M358 303L395 276L409 256L416 241L411 217L410 185L410 176L403 149L379 135" fill="none" stroke="#fcfcf8" stroke-width="0.81" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M487 352L476 315L483 289L491 267L490 243 M527 340L510 303L499 283L494 256L482 242 M542 333L520 311L512 290L512 265L511 243 M557 280L527 277L494 271L472 267 M577 304L529 289L489 269L462 260L428 252 M567 292L528 265L501 256L477 248L455 236L419 225L380 222L339 220" fill="none" stroke="#fcfcf8" stroke-width="0.81" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M475 207L449 198L429 191L403 183L367 171 M477 198L442 171L428 152L428 118 M372 168L414 170L452 163L467 143L484 108 M449 213L493 196L520 200L569 217L603 218L649 208" fill="none" stroke="#fcfcf8" stroke-width="0.81" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M463 94L475 149L487 172L491 194L503 208L522 233L552 250L597 262L625 261 M506 100L502 140L496 166L487 180L466 220L466 241L458 260L453 298L454 341" fill="none" stroke="#fcfcf8" stroke-width="0.81" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M518 117L515 147L514 168L511 184L527 208L533 226L551 245L559 272L575 307 M566 102L548 154L531 183L522 214L509 226L499 239 M630 242L586 245L552 240L504 237 M628 202L583 211L540 219L513 230L490 238 M499 215L533 191L554 180L603 139 M599 177L562 185L534 185L514 174L489 167L469 157 M487 180L516 179L540 191L556 198L596 204 M590 141L550 165L525 168L503 164 M364 124L405 157L440 175L466 185L483 216L511 251L541 271 M380 209L393 236L410 269L421 292 M359 226L395 219L419 215L450 208L475 208" fill="none" stroke="#fcfcf8" stroke-width="0.81" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M456 182L446 198L444 207L445 218L458 237L449 259L451 277 M350 192L386 192L408 200L429 211L448 217L466 224L487 226 M514 260L536 272L563 279 M500 284L508 266L508 242L513 223L523 204L534 184L538 151L536 124 M405 266L426 271L458 276L478 283L503 300L524 317 M418 307L439 281L460 271L473 265L493 260L533 276" fill="none" stroke="#fcfcf8" stroke-width="0.81" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M432 281Q436 288 445 284L445 277L435 276Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M530 217L537 211L545 215L539 224Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M447 141L443 152L451 153L455 147L453 140Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M472 157L466 165L473 164L480 157Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M398 223L406 222L407 218L400 217Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M480 279L487 279L486 274L481 275Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M522 301L530 297L527 292L519 297Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M545 325L556 312L551 308L543 317Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M466 235L474 235L472 229L466 231Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M444 199L438 199L440 202L443 203Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M397 206L401 206L400 202L395 203Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M531 281L534 281L534 277L529 277Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M464 224L469 224L468 220L463 221Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M404 242L408 241L411 245L406 246Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M482 180L501 178L498 182L486 184Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M345 198L351 197L355 191L347 189Z" fill="#c6e0c3" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M293 242 C307 257 326 223 350 232 S376 227 384 228 Q395 233 405 228 T417 232 C422 238 423 241 428 241 S431 245 434 245 Q437 248 440 244 T446 244 Q450 241 454 241 Q461 239 470 242 T486 244" fill="none" stroke="#9acfe1" stroke-width="1.46" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M338 69 Q358 97 391 101 C420 102 431 118 448 121 C460 124 466 133 461 147 C455 163 464 173 473 180 Q480 185 492 192 C502 197 492 202 497 207 C508 216 503 223 495 228 C479 236 484 248 498 247 C521 245 524 249 541 257 Q561 265 558 277 C555 292 570 312 550 329 Q541 338 543 360 L554 407" fill="none" stroke="#9acfe1" stroke-width="5.55" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M494 192Q503 187 511 189L562 196L601 185M556 245L568 250L593 254L620 253M390 175L418 166L455 161M539 268Q535 284 520 289T500 312" fill="none" stroke="#9acfe1" stroke-width="0.82" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M383 246 Q384 263 396 272 L414 285 Q418 290 426 291 L452 298 L473 308 Q481 312 493 314 L509 310 Q514 308 518 303 L534 292 Q547 284 557 280 L574 275 Q590 269 593 251 L592 221 Q593 212 585 197 L565 165 Q558 154 547 154 L517 151 L486 145 Q474 143 462 141 L438 141 Q418 140 409 153 L400 166 Q389 183 385 198 L383 220Z" fill="none" stroke="white" stroke-width="1.46" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M383 246 Q384 263 396 272 L414 285 Q418 290 426 291 L452 298 L473 308 Q481 312 493 314 L509 310 Q514 308 518 303 L534 292 Q547 284 557 280 L574 275 Q590 269 593 251 L592 221 Q593 212 585 197 L565 165 Q558 154 547 154 L517 151 L486 145 Q474 143 462 141 L438 141 Q418 140 409 153 L400 166 Q389 183 385 198 L383 220Z" fill="none" stroke="#74998b" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.6 1.2"/>
-<path d="M411 233 Q414 245 425 253 L441 259 L462 264 L471 267 Q485 272 493 274 L509 282 Q520 288 526 278 L536 265 L541 257 L550 247 Q559 239 555 229 L552 209 Q548 200 537 198 L510 202 L499 208 L492 205 L475 193 L459 182 Q449 178 437 182 Q424 186 420 197 L413 213 Q409 223 411 233Z" fill="none" stroke="white" stroke-width="1.46" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M411 233 Q414 245 425 253 L441 259 L462 264 L471 267 Q485 272 493 274 L509 282 Q520 288 526 278 L536 265 L541 257 L550 247 Q559 239 555 229 L552 209 Q548 200 537 198 L510 202 L499 208 L492 205 L475 193 L459 182 Q449 178 437 182 Q424 186 420 197 L413 213 Q409 223 411 233Z" fill="none" stroke="#cda066" stroke-width="0.86" stroke-linejoin="round" stroke-linecap="round" />
-<text transform="translate(416,273) scale(1,-.855) rotate(0)" font-size="4.8" fill="#7e938b" text-anchor="middle" dominant-baseline="middle" font-weight="600" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.96;stroke-linejoin:round">普 陀</text>
-<text transform="translate(459,282) scale(1,-.855) rotate(0)" font-size="4.8" fill="#7e938b" text-anchor="middle" dominant-baseline="middle" font-weight="600" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.96;stroke-linejoin:round">静 安</text>
-<text transform="translate(487,291) scale(1,-.855) rotate(0)" font-size="4.8" fill="#7e938b" text-anchor="middle" dominant-baseline="middle" font-weight="600" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.96;stroke-linejoin:round">虹 口</text>
-<text transform="translate(539,296) scale(1,-.855) rotate(0)" font-size="4.8" fill="#7e938b" text-anchor="middle" dominant-baseline="middle" font-weight="600" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.96;stroke-linejoin:round">杨 浦</text>
-<text transform="translate(396,209) scale(1,-.855) rotate(0)" font-size="4.8" fill="#7e938b" text-anchor="middle" dominant-baseline="middle" font-weight="600" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.96;stroke-linejoin:round">长 宁</text>
-<text transform="translate(445,189) scale(1,-.855) rotate(0)" font-size="4.8" fill="#7e938b" text-anchor="middle" dominant-baseline="middle" font-weight="600" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.96;stroke-linejoin:round">徐 汇</text>
-<text transform="translate(478,214) scale(1,-.855) rotate(0)" font-size="4.8" fill="#7e938b" text-anchor="middle" dominant-baseline="middle" font-weight="600" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.96;stroke-linejoin:round">黄 浦</text>
-<text transform="translate(570,227) scale(1,-.855) rotate(0)" font-size="4.8" fill="#7e938b" text-anchor="middle" dominant-baseline="middle" font-weight="600" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.96;stroke-linejoin:round">浦 东 新 区</text>
-<text transform="translate(385,155) scale(1,-.855) rotate(0)" font-size="4.8" fill="#7e938b" text-anchor="middle" dominant-baseline="middle" font-weight="600" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.96;stroke-linejoin:round">闵 行</text>
-<text transform="translate(437,315) scale(1,-.855) rotate(0)" font-size="4.8" fill="#7e938b" text-anchor="middle" dominant-baseline="middle" font-weight="600" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.96;stroke-linejoin:round">宝 山</text>
-<text transform="translate(465,230) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">人民广场</text>
-<text transform="translate(451,251) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">上海站</text>
-<text transform="translate(498,237) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">陆家嘴</text>
-<text transform="translate(530,209) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">世纪公园</text>
-<text transform="translate(443,222) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">静安寺</text>
-<text transform="translate(431,199) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">徐家汇</text>
-<text transform="translate(424,155) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">上海南站</text>
-<text transform="translate(514,302) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">五角场</text>
-<text transform="translate(476,155) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">前滩</text>
-<text transform="translate(438,288) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">大宁公园</text>
-<text transform="translate(398,261) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">真如</text>
-<text transform="translate(409,220) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">中山公园</text>
-<text transform="translate(355,199) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">虹桥机场</text>
-<text transform="translate(487,198) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">世博园</text>
-<text transform="translate(596,201) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">张江</text>
-<text transform="translate(399,182) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">古北</text>
-<text transform="translate(448,145) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">植物园</text>
-<text transform="translate(565,257) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">金桥</text>
-<text transform="translate(546,177) scale(1,-.855) rotate(0)" font-size="2.75" fill="#63786f" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.55;stroke-linejoin:round">北蔡</text>
-<text transform="translate(388,234) scale(1,-.855) rotate(0)" font-size="3.1" fill="#386b5b" text-anchor="middle" dominant-baseline="middle" font-weight="650" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.6200000000000001;stroke-linejoin:round">中环路</text>
-<text transform="translate(573,171) scale(1,-.855) rotate(0)" font-size="3.1" fill="#386b5b" text-anchor="middle" dominant-baseline="middle" font-weight="650" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.6200000000000001;stroke-linejoin:round">中环路</text>
-<text transform="translate(510,307) scale(1,-.855) rotate(0)" font-size="3.1" fill="#386b5b" text-anchor="middle" dominant-baseline="middle" font-weight="650" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.6200000000000001;stroke-linejoin:round">中环路</text>
-<text transform="translate(431,250) scale(1,-.855) rotate(0)" font-size="3.1" fill="#966627" text-anchor="middle" dominant-baseline="middle" font-weight="650" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.6200000000000001;stroke-linejoin:round">内环路</text>
-<text transform="translate(551,227) scale(1,-.855) rotate(0)" font-size="3.1" fill="#966627" text-anchor="middle" dominant-baseline="middle" font-weight="650" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.6200000000000001;stroke-linejoin:round">内环路</text>
-<text transform="translate(462,189) scale(1,-.855) rotate(0)" font-size="3.1" fill="#966627" text-anchor="middle" dominant-baseline="middle" font-weight="650" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.6200000000000001;stroke-linejoin:round">内环路</text>
-<text transform="translate(468,171) scale(1,-.855) rotate(-44)" font-size="2.7" fill="#377d9f" text-anchor="middle" dominant-baseline="middle" font-weight="550" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.54;stroke-linejoin:round">黄 浦 江</text>
-<text transform="translate(527,253) scale(1,-.855) rotate(-20)" font-size="2.7" fill="#377d9f" text-anchor="middle" dominant-baseline="middle" font-weight="550" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.54;stroke-linejoin:round">黄 浦 江</text>
-<text transform="translate(394,232) scale(1,-.855) rotate(0)" font-size="2.7" fill="#377d9f" text-anchor="middle" dominant-baseline="middle" font-weight="550" style="paint-order:stroke;stroke:#f5f5ee;stroke-width:0.54;stroke-linejoin:round">苏州河</text></svg></div>
-<div id="tiles" class="layer street"></div><svg id="leaders" class="layer" width="100%" height="100%" aria-hidden="true"></svg><div id="dots" class="layer"></div>
-<div class="float tools"><button id="simple" class="on" aria-pressed="true">环线示意</button><button id="street" aria-pressed="false">街道底图</button></div>
+<div id="map" role="region" aria-label="上海小区街道地图">
+<div id="canvas" tabindex="0" aria-label="拖动地图或按方向键平移，加减号缩放，点选小区查看户型与报价"></div>
+<div class="float tools" role="group" aria-label="地图显示">
+<button id="labels" class="on" aria-pressed="true" title="显示或收起价格">价格</button>
+<button id="rings" class="on" aria-pressed="true" title="内环高架和中环路，放大看街道时自动收起">内环 / 中环</button>
+</div>
+<div class="float" id="maperror" role="status" hidden><span id="mapmsg">部分街道地图暂未加载</span><button id="retry">重新加载</button></div>
 <div class="north">N<svg viewBox="0 0 24 28"><path d="M12 1 L21 27 L12 21 L3 27Z" fill="#fff" stroke="#54726c"/><path d="M12 1L12 21L3 27Z" fill="#315d55"/></svg></div>
 <div class="float zoom"><button id="fit" title="查看全部结果" aria-label="查看全部结果"><i data-i="fit"></i></button><button id="plus" aria-label="放大"><i data-i="plus"></i></button><button id="minus" aria-label="缩小"><i data-i="minus"></i></button></div>
-<div class="float legend"><span class="key" style="--color:var(--green)"><i></i>≤1000 万</span><span class="key" style="--color:var(--purple)"><i></i>1000–1100 万</span><span class="key" style="--color:var(--orange)"><i></i>＞1100 万</span></div><div class="attrib" id="credit"></div>
+<div class="float legend"><span class="key" style="--color:var(--green)"><i></i>≤1000 万</span><span class="key" style="--color:var(--purple)"><i></i>1000–1100 万</span><span class="key" style="--color:var(--orange)"><i></i>＞1100 万</span><span class="key approxkey"><i></i>约略位置</span></div><div class="attrib" id="credit"><a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 贡献者</a></div>
 </div><button class="mobile switch" id="switch"></button></main>
 <dialog id="guide"><div class="spread"><h2>选房说明</h2><button id="dismiss" class="close" aria-label="关闭"><i data-i="x"></i></button></div>
 <p><strong>2026 年 12 月 20 日整理</strong><br>范围为上海中环内，建筑面积至少 110㎡、至少三房。根据能查到的公开样本筛选，未覆盖全部小区或实时库存。静安府位于中环外侧，未纳入本图。</p>
 <p><strong>优先匹配</strong>　总价不超过 1100 万、2016 年起建成、至少双卫的二手房。其余样本可作楼龄、卫数、总价或新房对照。地图价格为当前筛选下每个小区的最低样本报价，单位为万元。挂牌价和新房历史公示价均不代表成交价，不含另计的税费、车位及装修。</p>
-<p><strong>定位与看房</strong>　默认底图是手绘环线示意，位置按地址、邻近地铁或地标近似标注。手机上点击“小区＋”可放大密集区域。价格标签会避让，用引线连接点位。街道底图需联网，导航请以详情里的高德地址搜索为准。</p>
+<p><strong>地图怎么看</strong>　圆点对应固定位置。实心点为小区参考点，空心点表示只能定位到附近。缩小时，密集区域只显示圆点。点圆点或价格查看户型，也可以点“价格”收起标签。点列表直接放大到小区，点地图右侧的取景框回到全部结果。</p>
+<p><strong>街道与环线</strong>　街道地图需联网。橙线沿内环高架，绿线沿中环路。个别桥隧和路段未显示，放大看街道时环线自动收起。地图不区分出入口或具体楼栋，出行前请用详情中的高德地图核对地址。</p>
 <p><strong>核验顺序</strong>　先查在售状态、原始户型及产权，再实测到站路线、噪声、楼间距和采光。部分来源为检索列表，可能更新或下架，按小区和面积核对。收藏仅保存在本机浏览器。</p>
-<p class="sub">街道底图及部分地标数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a> · <a href="https://mapcarta.com/zh/" target="_blank" rel="noopener">Mapcarta</a></p></dialog>
+<p class="sub">街道、环线路段及部分地标数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a> · <a href="https://mapcarta.com/zh/" target="_blank" rel="noopener">Mapcarta</a></p></dialog>
 <div id="hint" class="hint" role="status" hidden></div>
+<script src="./vendor/leaflet.js"></script>
 <script>
-const DATA=[
- {
-  "name":"陆家嘴锦绣前城",
-  "district":"浦东",
-  "area":"北蔡",
-  "address":"锦绣路2466弄",
-  "note":"近内环，2026年12月15日降至999万。低楼层重点看冬季采光。",
-  "year":2016,
-  "proof":"https://m.xflapp.com/xiaoqu/sh-6581308043575689476.html",
-  "metro":"7号线锦绣路约949米",
-  "lng":121.5295,
-  "lat":31.1975,
-  "loc":"小区位置估算",
-  "geo":"https://ditu.amap.com/place/B0FFF38WG4",
-  "id":1,
-  "offers":[
-   {
-    "rooms":3,
-    "size":121.6,
-    "baths":2,
-    "price":999,
-    "floor":"低层/24层",
-    "url":"https://sh.centanet.com/ershoufang/shpds2510150013a5064.html",
-    "date":"2025-10-15"
-   },
-   {
-    "size":122.56,
-    "price":1078,
-    "rooms":3,
-    "baths":2,
-    "floor":"低层/24层",
-    "url":"https://sh.5i5j.com/ershoufang/377194/r1r3/",
-    "date":"2026-10-23"
-   },
-   {
-    "size":121.04,
-    "price":1080,
-    "rooms":3,
-    "baths":2,
-    "floor":"低层/22层",
-    "url":"https://sh.5i5j.com/ershoufang/377194/o8/",
-    "date":"2026-11-24"
-   }
-  ],
-  "ring":"内中环间",
-  "plan":"https://img0sh.centanet.com/images/20251018/043943_98c700c4-1078-4f6f-a389-5313ebfe4231_180x130_c.jpg",
-  "more":"https://sh.centanet.com/ershoufang/beicai/q20q41u5/"
- },
- {
-  "name":"陆家嘴锦绣里",
-  "district":"浦东",
-  "area":"北蔡",
-  "address":"博华路498弄",
-  "note":"114.44㎡样本于2026年10月7日调价至900万。小区资料包含安置房与普通住宅，逐套核实产证、交易条件及朝向。",
-  "year":2016,
-  "proof":"https://www.taiwu.com/ershoufang/TWS2024071800273.html",
-  "metro":"13号线北蔡约377米",
-  "lng":121.5452,
-  "lat":31.1804,
-  "loc":"小区位置估算",
-  "geo":"https://ditu.amap.com/place/B0FFFY0MF7",
-  "id":2,
-  "offers":[
-   {
-    "size":126.37,
-    "price":828,
-    "rooms":3,
-    "baths":2,
-    "floor":"高层/16层",
-    "url":"https://www.taiwu.com/ershoufang/TWS2025121500198.html",
-    "date":"2026-06-22"
-   },
-   {
-    "rooms":3,
-    "size":114.44,
-    "baths":2,
-    "price":900,
-    "floor":"高层/18层",
-    "url":"https://sh.centanet.com/ershoufang/shpds000613257aa69472.html",
-    "date":"2024-07-18"
-   }
-  ],
-  "ring":"内中环间",
-  "plan":"https://img0sh.centanet.com/images/20251025/072928_dd844ff2-56c7-4720-8718-aa64200ff2f1_180x130_c.jpg",
-  "more":"https://m.fang.com/xiaoqu/strategy/sh/1211192794.html"
- },
- {
-  "name":"凯利海华府（成山汇郡苑）",
-  "district":"浦东",
-  "area":"北蔡",
-  "address":"成山路1066弄",
-  "note":"南向高层，2026年12月17日更新。户型图仅一卫。",
-  "year":2018,
-  "proof":"https://www.taiwu.com/ershoufang/TWS2026092700399.html",
-  "metro":"13号线华鹏路约696米",
-  "lng":121.5184,
-  "lat":31.1761,
-  "loc":"成山路浦三路附近",
-  "geo":"https://ditu.amap.com/place/BV10033068",
-  "id":3,
-  "offers":[
-   {
-    "rooms":3,
-    "size":117.94,
-    "baths":1,
-    "price":1060,
-    "floor":"高层/24层",
-    "url":"https://sh.centanet.com/ershoufang/shpds2612040174aa173918.html",
-    "date":"2026-12-04"
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"星海尚南坊",
-  "district":"浦东",
-  "area":"杨思",
-  "address":"板泉路666弄",
-  "note":"三房一卫。楼龄较新，离内环比锦绣前城远。",
-  "year":2019,
-  "proof":"https://www.taiwu.com/ershoufang/TWS2026080600154.html",
-  "metro":"8号线杨思约535米",
-  "lng":121.492,
-  "lat":31.159,
-  "loc":"板泉路明珠医院附近",
-  "geo":"https://ditu.amap.com/place/B00155KOZ8",
-  "id":4,
-  "offers":[
-   {
-    "rooms":3,
-    "size":112.38,
-    "baths":1,
-    "price":928,
-    "floor":"高层/27层",
-    "url":"https://www.taiwu.com/ershoufang/TWS2026080600154.html",
-    "date":"2026-12-14"
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"宝华海尚郡领（公寓）",
-  "district":"浦东",
-  "area":"北蔡",
-  "address":"成山路2388弄",
-  "note":"2014年，两梯两户，平台标注为商品房住宅。关注装修折旧。",
-  "year":2014,
-  "proof":"https://www.taiwu.com/ershoufang/TWS2026120200382.html",
-  "metro":"13号线下南路约539米",
-  "lng":121.5404,
-  "lat":31.1826,
-  "loc":"成山路博华路附近",
-  "geo":"https://www.amap.com/place/BV10032427",
-  "id":5,
-  "offers":[
-   {
-    "rooms":3,
-    "size":125.63,
-    "baths":2,
-    "price":1100,
-    "floor":"中层/27层",
-    "url":"https://www.taiwu.com/ershoufang/TWS2026120200382.html",
-    "date":"2026-12-04"
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"大华锦绣华城十一街区",
-  "district":"浦东",
-  "area":"北蔡",
-  "address":"北艾路1077弄",
-  "note":"2012年，南向低层。卧室分居客厅两侧，需核采光和潮湿情况。",
-  "year":2012,
-  "proof":"https://www.taiwu.com/ershoufang/TWS2025082100507.html",
-  "metro":"13号线下南路约372米",
-  "lng":121.53043,
-  "lat":31.18327,
-  "loc":"小区示意点",
-  "geo":"https://mapcarta.com/zh/W655203561",
-  "id":6,
-  "offers":[
-   {
-    "rooms":3,
-    "size":125.43,
-    "baths":2,
-    "price":1020,
-    "floor":"低层/16层",
-    "url":"https://sh.centanet.com/ershoufang/shpds2611050366aa88949.html",
-    "date":"2026-11-05"
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"凯德莲公馆",
-  "district":"浦东",
-  "area":"南码头",
-  "address":"齐恒路33弄",
-  "note":"2015年底竣工，人车分流。同面积另有1250万报价，先核实价格和具体楼层。",
-  "year":2015,
-  "proof":"https://www.fang.com/xiaoqu/sh-1211127400/",
-  "metro":"7号线杨高南路约538米",
-  "lng":121.5153,
-  "lat":31.1898,
-  "loc":"高科西路齐恒路附近",
-  "geo":"https://www.amap.com/place/BV10039855",
-  "id":7,
-  "offers":[
-   {
-    "rooms":3,
-    "size":142.82,
-    "baths":2,
-    "price":1100,
-    "floor":"高层/16层",
-    "url":"https://m.fang.com/esf/sh/3_511892384.html?source_page=13",
-    "date":"2026-12-12"
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"古北御庭",
-  "district":"浦东",
-  "area":"花木",
-  "address":"龙汇路55弄",
-  "note":"2013年，紧邻龙阳路内环。顶层重点检查屋顶防水与隔热，开窗听车流。",
-  "year":2013,
-  "proof":"https://www.taiwu.com/ershoufang/TWS2026121000425.html",
-  "metro":"7号线芳华路约676米",
-  "lng":121.54469,
-  "lat":31.20134,
-  "loc":"小区示意点",
-  "geo":"https://mapcarta.com/W979724356",
-  "id":8,
-  "offers":[
-   {
-    "rooms":3,
-    "size":122.29,
-    "baths":2,
-    "price":1056,
-    "floor":"顶层/18层",
-    "url":"https://m.fang.com/esf/sh/3_512325265.html",
-    "date":"2026-10-10"
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"乾景雅园",
-  "district":"浦东",
-  "area":"北蔡",
-  "address":"博华路26弄",
-  "note":"超预算150万且仅一卫。挂牌较早，先确认在售状态和楼层采光。",
-  "year":2016,
-  "proof":"https://www.fang.com/xiaoqu/sh-1211183498/",
-  "metro":"7号线芳华路约819米",
-  "lng":121.5413,
-  "lat":31.1898,
-  "loc":"博华路高科西路附近",
-  "geo":"https://m.leju.com/sh/house/124370/",
-  "id":9,
-  "offers":[
-   {
-    "rooms":3,
-    "size":119.25,
-    "baths":1,
-    "price":1150,
-    "floor":"低层/9层",
-    "url":"https://m.fang.com/esf/sh/8_1017300604.html",
-    "date":"2025-12-15"
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"大华斐勒公园",
-  "district":"浦东",
-  "area":"北蔡",
-  "address":"北艾路1643弄、华春路100弄",
-  "note":"距地铁近。这套为一卫顶层，核对产证面积及屋顶防水。",
-  "year":2018,
-  "proof":"https://www.taiwu.com/ershoufang/TWS2025090300510.html",
-  "metro":"13号线华鹏路约269米",
-  "lng":121.5213,
-  "lat":31.1801,
-  "loc":"华鹏路站北侧",
-  "geo":"https://mapcarta.com/W1219949066",
-  "id":10,
-  "offers":[
-   {
-    "rooms":3,
-    "size":120,
-    "baths":1,
-    "price":1150,
-    "floor":"顶层/16层",
-    "url":"https://m.fang.com/esf/sh/3_513269783.html",
-    "date":"2026-12-13"
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"合生前滩一号（合生时代锦苑）",
-  "district":"浦东",
-  "area":"杨思",
-  "address":"西营南路518弄",
-  "note":"2015年。安居客索引报价，详情页需验证，核验码202610998939，先核是否仍售。",
-  "year":2015,
-  "proof":"https://www.taiwu.com/ershoufang/TWS2026110100460.html",
-  "metro":"6号线灵岩南路约686米",
-  "lng":121.4848,
-  "lat":31.1543,
-  "loc":"灵岩南路站西北侧",
-  "geo":"https://knowledge.ivjn.us/zh/places/shanghai-lingyannanlu.html",
-  "id":11,
-  "offers":[
-   {
-    "rooms":3,
-    "size":144.41,
-    "baths":2,
-    "price":1150,
-    "floor":"高层/20层",
-    "url":"https://shanghai.anjuke.com/prop/view/S4206468240088064",
-    "date":""
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"康博名邸",
-  "district":"杨浦",
-  "area":"东外滩",
-  "address":"平凉路1101弄",
-  "note":"内环内，社区仅3栋。先凭核验码202508908212确认报价、楼层及是否顶楼。",
-  "year":2020,
-  "proof":"https://m.fang.com/xiaoqu/strategy/sh/1210130600.html",
-  "metro":"18号线平凉路约682米",
-  "lng":121.5294,
-  "lat":31.2644,
-  "loc":"平凉路眉州路附近",
-  "geo":"https://ditu.amap.com/place/BV10024900",
-  "id":12,
-  "offers":[
-   {
-    "rooms":3,
-    "size":114.86,
-    "baths":2,
-    "price":899,
-    "floor":"高层/8层",
-    "url":"https://m.fang.com/esf/sh/3_512524232.html",
-    "date":"2026-10-23"
-   },
-   {
-    "size":118.17,
-    "price":899,
-    "rooms":3,
-    "baths":2,
-    "floor":"高层/8层",
-    "url":"https://shanghai.anjuke.com/prop/view/S4625199859948553",
-    "date":""
-   }
-  ],
-  "ring":"内环内",
-  "caution":true
- },
- {
-  "name":"建发公园首府",
-  "district":"杨浦",
-  "area":"杨浦公园",
-  "address":"控江路669弄",
-  "note":"靠近杨浦公园，平台标注2016或2018年。两套117.6㎡价差大，核对具体楼层、车位及房源核验码。",
-  "year":2016,
-  "proof":"https://sh.focus.cn/loupan/13195.html",
-  "metro":"8号线延吉中路约740米",
-  "lng":121.5348,
-  "lat":31.2836,
-  "loc":"杨浦公园东北门附近",
-  "geo":"https://ditu.amap.com/place/B00155HIWX",
-  "id":13,
-  "offers":[
-   {
-    "rooms":3,
-    "size":117.6,
-    "baths":2,
-    "price":920,
-    "floor":"高层/14层",
-    "url":"https://m.fang.com/esf/sh/3_511440466.html",
-    "date":"2026-08-12"
-   },
-   {
-    "size":115.99,
-    "price":992,
-    "rooms":3,
-    "baths":2,
-    "floor":"低层/14层",
-    "url":"https://shanghai.anjuke.com/sale/yangpu-q-yangpugongyuan/m13478-z1-dt1-fl2/",
-    "date":""
-   },
-   {
-    "size":117.6,
-    "price":1099,
-    "rooms":3,
-    "baths":2,
-    "floor":"低层/14层",
-    "url":"https://sh.5i5j.com/ershoufang/subway/ss782/a5t1/",
-    "date":"2026-10-29"
-   }
-  ],
-  "ring":"内中环间",
-  "caution":true
- },
- {
-  "name":"华发公馆",
-  "district":"杨浦",
-  "area":"隆昌路",
-  "address":"隆昌路611号",
-  "note":"内中环间，南北通透。安居客列表报价，同小区另有129.55㎡报1170万，先核实差价。",
-  "year":2018,
-  "proof":"https://shanghai.anjuke.com/prop/view/S4525966158720008",
-  "metro":"12号线隆昌路约209米",
-  "lng":121.5396,
-  "lat":31.2783,
-  "loc":"隆昌路站附近",
-  "geo":"https://ditu.amap.com/place/BV10039928",
-  "id":14,
-  "offers":[
-   {
-    "rooms":3,
-    "size":129.04,
-    "baths":2,
-    "price":1018,
-    "floor":"高层/17层",
-    "url":"https://shanghai.anjuke.com/sale/yangpu/a11913-o4-t9-v3-y3/",
-    "date":""
-   }
-  ],
-  "ring":"内中环间",
-  "caution":true
- },
- {
-  "name":"弘久·新弘北外滩",
-  "district":"虹口",
-  "area":"北外滩",
-  "address":"保定路118弄",
-  "note":"内环内，项目2023年交付，列表标2025年。房天下另有118.1㎡底层1250万，低价先查在售及楼栋。",
-  "year":2023,
-  "proof":"https://m.fang.com/xf/sh/1210131608/housedetail.html",
-  "metro":"4/12号线大连路约161米",
-  "lng":121.5067,
-  "lat":31.2598,
-  "loc":"大连路站附近",
-  "geo":"https://gaode.com/place/BV10039931",
-  "id":15,
-  "offers":[
-   {
-    "rooms":3,
-    "size":118.75,
-    "baths":2,
-    "price":1100,
-    "floor":"中层/32层",
-    "url":"https://shanghai.anjuke.com/sale/hongkou/y1-z1-fv1/",
-    "date":""
-   }
-  ],
-  "ring":"内环内",
-  "caution":true
- },
- {
-  "name":"阳光城檀悦101",
-  "district":"杨浦",
-  "area":"东外滩",
-  "address":"河间路88弄",
-  "note":"内环内，挂牌标2018年，小区资料为2019年。中楼层，预算需上浮。",
-  "year":2018,
-  "proof":"https://www.fang.com/xiaoqu/sh-1210126974/",
-  "metro":"12号线宁国路步行约665米",
-  "lng":121.5275,
-  "lat":31.266,
-  "loc":"河间路眉州路附近",
-  "geo":"https://sh.fang.anjuke.com/loupan/444962/fujin-2109.html",
-  "id":16,
-  "offers":[
-   {
-    "rooms":3,
-    "size":118.55,
-    "baths":2,
-    "price":1160,
-    "floor":"中层/20层",
-    "url":"https://shanghai.anjuke.com/sale/yangpu-q-pinglianglu/a11912-o4-dt1-fl3/",
-    "date":""
-   }
-  ],
-  "ring":"内环内"
- },
- {
-  "name":"珠江铂世外滩界",
-  "district":"虹口",
-  "area":"四川北路",
-  "address":"衡水路89弄",
-  "note":"内环内，低楼层，超预算。同面积高层另挂1430万，先核实低价和日照。",
-  "year":2020,
-  "proof":"https://sh.fang.anjuke.com/loupan/kaipan-430999.html",
-  "metro":"10号线四川北路步行约507米",
-  "lng":121.4822,
-  "lat":31.2567,
-  "loc":"衡水路附近",
-  "geo":"https://ditu.amap.com/place/B0FFF004HV",
-  "id":17,
-  "offers":[
-   {
-    "rooms":3,
-    "size":131.67,
-    "baths":2,
-    "price":1178,
-    "floor":"低层/15层",
-    "url":"https://shanghai.anjuke.com/sale/hongkou/a11913-b10-t9-y3-dt1/",
-    "date":""
-   }
-  ],
-  "ring":"内环内",
-  "caution":true
- },
- {
-  "name":"明园森林都市三期涵翠苑",
-  "district":"静安",
-  "area":"大宁",
-  "address":"广延路1188弄",
-  "note":"内中环间，开发商确认2013年交付。简装，面积大，需留翻新预算。",
-  "year":2013,
-  "proof":"https://www.mingyuangroup.com/wap/news-1.aspx?Id=1202",
-  "metro":"1号线汶水路步行约783米",
-  "lng":121.4494,
-  "lat":31.2906,
-  "loc":"汶水路站东南侧",
-  "geo":"https://zh.wikipedia.org/wiki/%E6%B1%B6%E6%B0%B4%E8%B7%AF%E7%AB%99",
-  "id":18,
-  "offers":[
-   {
-    "rooms":3,
-    "size":147.9,
-    "baths":2,
-    "price":1068,
-    "floor":"高层/33层",
-    "url":"https://sh.5i5j.com/ershoufang/200037264/",
-    "date":"2026-10-05"
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"保利香槟花园",
-  "district":"杨浦",
-  "area":"东外滩",
-  "address":"怀德路383弄、366弄",
-  "note":"内环内，挂牌标2014年，小区资料为2015年。先核实具体期数、四房开间及车位是否另计。",
-  "year":2014,
-  "proof":"https://www.fang.com/xiaoqu/sh-1211088448/",
-  "metro":"18号线平凉路约381米",
-  "lng":121.5204,
-  "lat":31.2627,
-  "loc":"平凉路怀德路附近",
-  "geo":"https://www.amap.com/place/BV10024899",
-  "id":19,
-  "offers":[
-   {
-    "rooms":4,
-    "size":119.27,
-    "baths":2,
-    "price":950,
-    "floor":"中层/27层",
-    "url":"https://m.fang.com/esf/sh/3_431600768.html?source_page=13",
-    "date":"2026-06-30"
-   }
-  ],
-  "ring":"内环内"
- },
- {
-  "name":"中海万锦城三期",
-  "district":"静安",
-  "area":"上海火车站",
-  "address":"长兴路168弄",
-  "note":"内环内，2014年。房源较早，先核实在售，实地听车站及道路噪声。",
-  "year":2014,
-  "proof":"https://www.fang.com/xiaoqu/sh-1211068450/",
-  "metro":"上海火车站10口步行约204米",
-  "lng":121.455,
-  "lat":31.2534,
-  "loc":"上海站北广场附近",
-  "geo":"https://ditu.amap.com/place/BV10024601",
-  "id":20,
-  "offers":[
-   {
-    "rooms":3,
-    "size":140.19,
-    "baths":2,
-    "price":1130,
-    "floor":"中层/38层",
-    "url":"https://sh.5i5j.com/ershoufang/165240/r3/",
-    "date":"2026-04-03"
-   }
-  ],
-  "ring":"内环内"
- },
- {
-  "name":"东外滩1号",
-  "district":"杨浦",
-  "area":"东外滩",
-  "address":"内江路16弄",
-  "note":"内中环间，2012年，地铁步行较远。挂牌标题和字段的装修描述冲突，须看现状。",
-  "year":2012,
-  "proof":"https://www.fang.com/xiaoqu/sh-1210718342/",
-  "metro":"12号线爱国路步行约1.14公里",
-  "lng":121.5516,
-  "lat":31.2739,
-  "loc":"杨树浦路内江路附近",
-  "geo":"https://www.amap.com/place/BV10024887",
-  "id":21,
-  "offers":[
-   {
-    "rooms":3,
-    "size":123.7,
-    "baths":2,
-    "price":1115,
-    "floor":"中层/32层",
-    "url":"https://sh.5i5j.com/ershoufang/subway/ss782/a5y3/",
-    "date":"2026-04-04"
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"大宁瑞仕花园",
-  "district":"静安",
-  "area":"大宁",
-  "address":"延长中路727弄",
-  "note":"内中环间，挂牌标2013年，小区资料为2014年。价格偏低，核实是否含车位及真实楼层。",
-  "year":2013,
-  "proof":"https://www.fang.com/xiaoqu/sh-1210934060/",
-  "metro":"1号线延长路约1.09公里",
-  "lng":121.4413,
-  "lat":31.2741,
-  "loc":"延长中路近老沪太路",
-  "geo":"https://award.kinpan.com/webvotedetails/index/2015080509414118699357420990550",
-  "id":22,
-  "offers":[
-   {
-    "rooms":3,
-    "size":121.14,
-    "baths":2,
-    "price":800,
-    "floor":"中层/24层",
-    "url":"https://m.fang.com/esf/sh/3_512150643.html",
-    "date":"2026-09-27"
-   }
-  ],
-  "ring":"内中环间",
-  "caution":true
- },
- {
-  "name":"融创青云壹号",
-  "district":"虹口",
-  "area":"四川北路",
-  "address":"青云路169弄（恒业路360号）",
-  "note":"内环内，2023年交付。该套标双卫，同小区114.12㎡另有单卫房源，先核对原始户型和报价。",
-  "year":2023,
-  "proof":"https://www.fang.com/xiaoqu/sh-1210131682/",
-  "metro":"3/8号线虹口足球场约708米",
-  "lng":121.4708,
-  "lat":31.2669,
-  "loc":"青云路恒业路附近",
-  "geo":"https://www.amap.com/place/B00155P1YG",
-  "id":23,
-  "offers":[
-   {
-    "rooms":3,
-    "size":114,
-    "baths":2,
-    "price":1050,
-    "floor":"高层/18层",
-    "url":"https://m.fang.com/esf/sh/3_511936291.html",
-    "date":"2026-09-13"
-   }
-  ],
-  "ring":"内环内"
- },
- {
-  "name":"徐汇公园道壹号一期",
-  "district":"徐汇",
-  "area":"龙华",
-  "address":"宾阳路18弄",
-  "note":"内中环间，低层南北向。核采光、沪闵路噪声和双卫实景。",
-  "year":2017,
-  "proof":"https://www.taiwu.com/ershoufang/TWS2022072900590.html",
-  "metro":"1/12号线漕宝路站步行约750米",
-  "lng":121.4327,
-  "lat":31.1658,
-  "loc":"宾阳路近沪闵路",
-  "geo":"https://www.amap.com/place/BZAER0014Q",
-  "id":24,
-  "offers":[
-   {
-    "rooms":3,
-    "size":117.75,
-    "baths":2,
-    "price":1165,
-    "floor":"低层/15层",
-    "url":"https://shanghai.anjuke.com/sale/xuhui/m13479-t9-y3-dt1-fv1/",
-    "date":""
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"徐汇世家花园",
-  "district":"徐汇",
-  "area":"田林",
-  "address":"钦州北路300弄",
-  "note":"内中环间，2014年。该户型亦标徐汇玺庭，确认17层楼栋，低层看遮挡。",
-  "year":2014,
-  "proof":"https://www.taiwu.com/zufang/TWZ2026081600809-1.html",
-  "metro":"9/15号线桂林路站约645米",
-  "lng":121.416,
-  "lat":31.182,
-  "loc":"桂林路站以东",
-  "geo":"",
-  "id":25,
-  "offers":[
-   {
-    "rooms":3,
-    "size":123.85,
-    "baths":2,
-    "price":972,
-    "floor":"低层/17层",
-    "url":"https://shanghai.anjuke.com/sale/xuhui/a11913-dt1-up255/",
-    "date":""
-   },
-   {
-    "rooms":3,
-    "size":122.16,
-    "baths":1,
-    "price":980,
-    "floor":"低层/35层",
-    "url":"https://sh.5i5j.com/ershoufang/200012536/",
-    "date":"2025-05-29"
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"华悦家园",
-  "district":"徐汇",
-  "area":"漕河泾",
-  "address":"虹漕路19弄",
-  "note":"内中环间，2014年且仅一卫。距站较近，核楼栋到地铁的步行路线。",
-  "year":2014,
-  "proof":"https://www.taiwu.com/zufang/TWZ2026121700519-1.html",
-  "metro":"12号线虹漕路站约170米",
-  "lng":121.405,
-  "lat":31.1676,
-  "loc":"虹漕路站附近",
-  "geo":"https://ditu.amap.com/place/B00156O7ZR",
-  "id":26,
-  "offers":[
-   {
-    "rooms":3,
-    "size":122.08,
-    "baths":1,
-    "price":950,
-    "floor":"高层/13层",
-    "url":"https://shanghai.anjuke.com/sale/xuhui/a11913-b10-m13470_13478-o1-t9/",
-    "date":""
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"浦江公寓（外滩公馆）",
-  "district":"黄浦",
-  "area":"董家渡",
-  "address":"薛家浜路159弄",
-  "note":"内环内，2015年。该套低于同小区相近面积报价，楼层信息矛盾。须先核价及房源码202610640102。",
-  "year":2015,
-  "proof":"https://www.fang.com/xiaoqu/sh-1211134136/",
-  "metro":"4号线南浦大桥站约480米",
-  "lng":121.4979,
-  "lat":31.2137,
-  "loc":"薛家浜路附近",
-  "geo":"https://www.amap.com/place/BZAFR0022Y",
-  "id":27,
-  "offers":[
-   {
-    "rooms":3,
-    "size":143,
-    "baths":2,
-    "price":1070,
-    "floor":"楼层待核/35层",
-    "url":"https://m.fang.com/esf/sh/3_513178633.html",
-    "date":"2026-12-06"
-   }
-  ],
-  "ring":"内环内",
-  "caution":true
- },
- {
-  "name":"古北中央萃",
-  "district":"闵行",
-  "area":"金虹桥",
-  "address":"吴中路465弄",
-  "note":"房龄新，低层看前排遮挡，实走至地铁站。",
-  "year":2024,
-  "proof":"https://mobile.anjuke.com/esf/mgw-cm1894382/",
-  "metro":"15号线吴中路站步行约1.1公里",
-  "lng":121.4007,
-  "lat":31.1844,
-  "loc":"吴中路465弄一带",
-  "geo":"",
-  "id":28,
-  "offers":[
-   {
-    "rooms":3,
-    "size":125.15,
-    "baths":2,
-    "price":1099,
-    "floor":"低层/29层",
-    "url":"https://sh.5i5j.com/ershoufang/subway/sl1801/v1v2y1/",
-    "date":"2026-12-11"
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"金科新弘古北天御",
-  "district":"闵行",
-  "area":"金虹桥",
-  "address":"吴中路389弄",
-  "note":"约2021至2022年建成。两个1020万的样本面积接近，先核房源码、楼栋及车位归属，实听吴中路车流声。",
-  "year":2021,
-  "proof":"https://sh.5i5j.com/ershoufang/subway/ss3333/q1t16y2/",
-  "metro":"15号线吴中路站步行约575米",
-  "lng":121.405,
-  "lat":31.187,
-  "loc":"吴中路站附近",
-  "geo":"",
-  "id":29,
-  "offers":[
-   {
-    "size":122.68,
-    "price":1020,
-    "rooms":3,
-    "baths":2,
-    "floor":"中层/17层",
-    "url":"https://shanghai.anjuke.com/sale/minhang/a11913-d3-l9-y2-dt1/",
-    "date":""
-   },
-   {
-    "size":123.71,
-    "price":1020,
-    "rooms":3,
-    "baths":2,
-    "floor":"中层/17层",
-    "url":"https://shanghai.anjuke.com/sale/minhang/d3-z1-dt1-fl3/",
-    "date":""
-   },
-   {
-    "rooms":3,
-    "size":124.36,
-    "baths":2,
-    "price":1111,
-    "floor":"低层/20层",
-    "url":"https://www.taiwu.com/ershoufang/TWS2026032200291.html",
-    "date":"2026-03-26"
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"中骏天悦",
-  "district":"普陀",
-  "area":"真如",
-  "address":"固川路166弄",
-  "note":"2018年取得交付许可，平台也有标注2019年。116.61㎡样本曾以两个价格发布，已按核验码合并，需核实最新价格。",
-  "year":2018,
-  "proof":"https://www.shpt.gov.cn/zhengwu/zcjfsy-zcjs/2024/108/178672.html",
-  "metro":"真如站步行约950米",
-  "lng":121.398,
-  "lat":31.256,
-  "loc":"固川路兰溪路附近",
-  "geo":"https://www.amap.com/place/B0FFGGC5ZP",
-  "id":30,
-  "offers":[
-   {
-    "size":116.61,
-    "price":1068,
-    "rooms":3,
-    "baths":2,
-    "floor":"高层/10层",
-    "url":"https://m.fang.com/esf/sh/3_429882381.html?source_page=13",
-    "date":"2026-07-17"
-   },
-   {
-    "rooms":3,
-    "size":116.7,
-    "baths":2,
-    "price":1160,
-    "floor":"中层/10层",
-    "url":"https://sh.58.com/ershoufang/4808989768854538x.shtml",
-    "date":""
-   }
-  ],
-  "ring":"内中环间",
-  "caution":true
- },
- {
-  "name":"申兴华庭",
-  "district":"普陀",
-  "area":"真如",
-  "address":"宁川路139弄",
-  "note":"小区有动迁安置背景，报价偏低，核对房源核验码202610591360及可交易性。",
-  "year":2017,
-  "proof":"https://www.shpt.gov.cn/zhengwu/zcjfsy-zcjs/2024/108/178668.html",
-  "metro":"中宁路站约580米",
-  "lng":121.414,
-  "lat":31.2503,
-  "loc":"宁川路石泉路附近",
-  "geo":"https://www.amap.com/place/BV09364490",
-  "id":31,
-  "offers":[
-   {
-    "rooms":3,
-    "size":124.22,
-    "baths":2,
-    "price":765,
-    "floor":"低层/24层",
-    "url":"https://shanghai.anjuke.com/prop/view/S4657565557383182",
-    "date":""
-   },
-   {
-    "size":124.22,
-    "price":920,
-    "rooms":3,
-    "baths":2,
-    "floor":"低层/24层",
-    "url":"https://m.fang.com/esf/sh/3_513090849.html?source_page=13",
-    "date":"2026-11-30"
-   }
-  ],
-  "ring":"内中环间",
-  "more":"https://www.shpt.gov.cn/tzdt-ys/20231213/929965.html",
-  "caution":true
- },
- {
-  "name":"苏河晏",
-  "district":"普陀",
-  "area":"光新",
-  "address":"碌曲路29弄",
-  "note":"128㎡中间户参考1174–1381万元，只取区间下限。三批次12月20日结束认购，计划12月29日开盘，需核实余房。",
-  "year":null,
-  "proof":"https://www.shobserver.cn/sgh/detail?id=4076215",
-  "metro":"3、4、11、14号线曹杨路站",
-  "info":"https://m.fang.com/xf/sh/1210224130_dt66148662.html",
-  "kind":"新房",
-  "lng":121.4173,
-  "lat":31.2488,
-  "loc":"兰田路附近",
-  "geo":"https://www.amap.com/place/B0FFGQ5MLW",
-  "id":32,
-  "offers":[
-   {
-    "rooms":4,
-    "size":128,
-    "baths":2,
-    "price":1174,
-    "floor":"晏和中间户",
-    "url":"https://mfang.58.com/sh/loupan/59120656/huxing/",
-    "date":"",
-    "sourceType":"参考起价"
-   }
-  ],
-  "ring":"内中环间",
-  "more":"https://m.fang.com/xf/sh/1210224130_dt66148662.html"
- },
- {
-  "name":"浦发莲园",
-  "district":"浦东",
-  "area":"北蔡",
-  "address":"莲园路465号",
-  "note":"133㎡三房双卫，三开间朝南。吉屋按9万元/㎡报价。12月8日项目动态称只剩少量房源，须核实具体楼层及总价。",
-  "year":null,
-  "proof":"https://sh.newhouse.fang.com/loupan/1210202142/housedetail.htm",
-  "metro":"18号线北中路站",
-  "info":"https://sh.newhouse.fang.com/loupan/1210202142/dongtai/all/",
-  "kind":"新房",
-  "lng":121.5513,
-  "lat":31.1878,
-  "loc":"莲园路莲中路附近",
-  "geo":"https://m.sohu.com/a/1030355550_121657701/",
-  "id":33,
-  "offers":[
-   {
-    "rooms":3,
-    "size":133,
-    "baths":2,
-    "price":1197,
-    "floor":"楼层待核",
-    "url":"https://sh.jiwu.com/loupan/1649951.html",
-    "date":"",
-    "sourceType":"参考总价"
-   }
-  ],
-  "ring":"内中环间",
-  "more":"https://sh.newhouse.fang.com/loupan/1210202142/dongtai/all/"
- },
- {
-  "name":"香溢花城三期",
-  "district":"普陀",
-  "area":"光新",
-  "address":"石泉东路168弄",
-  "note":"近内环。三期于2018年交付，优先核实石泉东路168弄37至47号单号。不同平台总层数可能有差异，到场听卧室噪声，确认车位是否随房。",
-  "year":2018,
-  "proof":"https://www.shpt.gov.cn/yaowen/20261117/974523.html",
-  "metro":"3/4号线中潭路站步行约780米",
-  "lng":121.429,
-  "lat":31.259,
-  "loc":"石泉东路168弄附近",
-  "geo":"https://mapcarta.com/zh/W1420660996",
-  "id":34,
-  "offers":[
-   {
-    "rooms":3,
-    "size":146.86,
-    "baths":2,
-    "price":1158,
-    "floor":"中层/24层",
-    "url":"https://sh.5i5j.com/ershoufang/subway/ss555/a6p8/",
-    "date":"2026-08-06"
-   },
-   {
-    "size":154.78,
-    "price":1190,
-    "rooms":3,
-    "baths":2,
-    "floor":"高层/24层",
-    "url":"https://sh.5i5j.com/ershoufang/subway/ss616/a7r3y3/",
-    "date":"2025-05-22",
-    "sourceType":"早期挂牌"
-   }
-  ],
-  "ring":"内中环间",
-  "more":"https://www.shpt.gov.cn/zhengwu/spfys-zcjs/2024/108/178667.html"
- },
- {
-  "name":"香溢花城二期",
-  "district":"普陀",
-  "area":"光新",
-  "address":"石泉东路168弄",
-  "note":"与三期同一门牌。二期2014年建成，这套面积比三期小，挂牌较早，先确认是否仍在售。",
-  "year":2014,
-  "proof":"https://www.shpt.gov.cn/yaowen/20261117/974523.html",
-  "metro":"3/4号线中潭路站步行约780米",
-  "lng":121.431,
-  "lat":31.2586,
-  "loc":"石泉东路168弄附近",
-  "geo":"https://mapcarta.com/zh/W1420660997",
-  "id":35,
-  "offers":[
-   {
-    "rooms":3,
-    "size":128.73,
-    "baths":2,
-    "price":1135,
-    "floor":"高层/22层",
-    "url":"https://sh.5i5j.com/ershoufang/subway/ss616/a5r3y3/",
-    "date":"2026-01-08"
-   }
-  ],
-  "ring":"内中环间"
- },
- {
-  "name":"誉静安88",
-  "district":"静安",
-  "area":"西藏北路",
-  "address":"中山北路188弄",
-  "note":"内环内，88地块B户型。2026年6月公示价格，仅作预算参考。需另核剩余房号、交付日期和低楼层视野。",
-  "year":null,
-  "proof":"https://m.fang.com/xf/sh/1210223170/dongtai.htm?type=open",
-  "metro":"8号线西藏北路站附近",
-  "info":"https://m.fang.com/xf/sh/1210223170.html",
-  "kind":"新房",
-  "lng":121.466,
-  "lat":31.2661,
-  "loc":"西藏北路站东侧附近",
-  "geo":"https://ditu.amap.com/place/BV10039913",
-  "id":36,
-  "offers":[
-   {
-    "rooms":3,
-    "size":112.33,
-    "baths":2,
-    "price":1036.46,
-    "floor":"低层 · B户型",
-    "url":"https://shanghaihabitat.com/zh/new-homes/yu-jingan-88/",
-    "date":"2026-06",
-    "sourceType":"历史公示价"
-   }
-  ],
-  "ring":"内环内",
-  "more":"https://m.fang.com/xf/sh/1210223170.html"
- }
-];
+const DATA=[{"name":"陆家嘴锦绣前城","district":"浦东","area":"北蔡","address":"锦绣路2466弄","note":"近内环，2026年12月15日降至999万。低楼层重点看冬季采光。","year":2016,"proof":"https://m.xflapp.com/xiaoqu/sh-6581308043575689476.html","metro":"7号线锦绣路约949米","lng":121.529577,"lat":31.197566,"loc":"小区参考点","geo":"https://ditu.amap.com/place/B0FFF38WG4","id":1,"offers":[{"rooms":3,"size":121.6,"baths":2,"price":999,"floor":"低层/24层","url":"https://sh.centanet.com/ershoufang/shpds2510150013a5064.html","date":"2025-10-15"},{"size":122.56,"price":1078,"rooms":3,"baths":2,"floor":"低层/24层","url":"https://sh.5i5j.com/ershoufang/377194/r1r3/","date":"2026-10-23"},{"size":121.04,"price":1080,"rooms":3,"baths":2,"floor":"低层/22层","url":"https://sh.5i5j.com/ershoufang/377194/o8/","date":"2026-11-24"}],"ring":"内中环间","plan":"https://img0sh.centanet.com/images/20251018/043943_98c700c4-1078-4f6f-a389-5313ebfe4231_180x130_c.jpg","more":"https://sh.centanet.com/ershoufang/beicai/q20q41u5/","approx":false},{"name":"陆家嘴锦绣里","district":"浦东","area":"北蔡","address":"博华路498弄","note":"114.44㎡样本于2026年10月7日调价至900万。小区资料包含安置房与普通住宅，逐套核实产证、交易条件及朝向。","year":2016,"proof":"https://www.taiwu.com/ershoufang/TWS2024071800273.html","metro":"13号线北蔡约377米","lng":121.545236,"lat":31.180527,"loc":"小区参考点","geo":"https://ditu.amap.com/place/B0FFFY0MF7","id":2,"offers":[{"size":126.37,"price":828,"rooms":3,"baths":2,"floor":"高层/16层","url":"https://www.taiwu.com/ershoufang/TWS2025121500198.html","date":"2026-06-22"},{"rooms":3,"size":114.44,"baths":2,"price":900,"floor":"高层/18层","url":"https://sh.centanet.com/ershoufang/shpds000613257aa69472.html","date":"2024-07-18"}],"ring":"内中环间","plan":"https://img0sh.centanet.com/images/20251025/072928_dd844ff2-56c7-4720-8718-aa64200ff2f1_180x130_c.jpg","more":"https://m.fang.com/xiaoqu/strategy/sh/1211192794.html","approx":false},{"name":"凯利海华府（成山汇郡苑）","district":"浦东","area":"北蔡","address":"成山路1066弄","note":"南向高层，2026年12月17日更新。户型图仅一卫。","year":2018,"proof":"https://www.taiwu.com/ershoufang/TWS2026092700399.html","metro":"13号线华鹏路约696米","lng":121.51633,"lat":31.175486,"loc":"小区参考点","geo":"https://www.taiwu.com/xiaoqu/E00116168.html","id":3,"offers":[{"rooms":3,"size":117.94,"baths":1,"price":1060,"floor":"高层/24层","url":"https://sh.centanet.com/ershoufang/shpds2612040174aa173918.html","date":"2026-12-04"}],"ring":"内中环间","approx":false},{"name":"星海尚南坊","district":"浦东","area":"杨思","address":"板泉路666弄","note":"三房一卫。楼龄较新，离内环比锦绣前城远。","year":2019,"proof":"https://www.taiwu.com/ershoufang/TWS2026080600154.html","metro":"8号线杨思约535米","lng":121.494458,"lat":31.161258,"loc":"小区参考点","geo":"https://www.taiwu.com/xiaoqu/E00116187.html","id":4,"offers":[{"rooms":3,"size":112.38,"baths":1,"price":928,"floor":"高层/27层","url":"https://www.taiwu.com/ershoufang/TWS2026080600154.html","date":"2026-12-14"}],"ring":"内中环间","approx":false},{"name":"宝华海尚郡领（公寓）","district":"浦东","area":"北蔡","address":"成山路2388弄","note":"2014年，两梯两户，平台标注为商品房住宅。关注装修折旧。","year":2014,"proof":"https://www.taiwu.com/ershoufang/TWS2026120200382.html","metro":"13号线下南路约539米","lng":121.541935,"lat":31.180242,"loc":"小区参考点","geo":"https://www.taiwu.com/xiaoqu/E00115457.html","id":5,"offers":[{"rooms":3,"size":125.63,"baths":2,"price":1100,"floor":"中层/27层","url":"https://www.taiwu.com/ershoufang/TWS2026120200382.html","date":"2026-12-04"}],"ring":"内中环间","approx":false},{"name":"大华锦绣华城十一街区","district":"浦东","area":"北蔡","address":"北艾路1077弄","note":"2012年，南向低层。卧室分居客厅两侧，需核采光和潮湿情况。","year":2012,"proof":"https://www.taiwu.com/ershoufang/TWS2025082100507.html","metro":"13号线下南路约372米","lng":121.53043,"lat":31.18327,"loc":"小区参考点","geo":"https://mapcarta.com/zh/W655203561","id":6,"offers":[{"rooms":3,"size":125.43,"baths":2,"price":1020,"floor":"低层/16层","url":"https://sh.centanet.com/ershoufang/shpds2611050366aa88949.html","date":"2026-11-05"}],"ring":"内中环间","approx":false},{"name":"凯德莲公馆","district":"浦东","area":"南码头","address":"齐恒路33弄","note":"2015年底竣工，人车分流。同面积另有1250万报价，先核实价格和具体楼层。","year":2015,"proof":"https://www.fang.com/xiaoqu/sh-1211127400/","metro":"7号线杨高南路约538米","lng":121.516141,"lat":31.191303,"loc":"小区参考点","geo":"https://sh.lianjia.com/xiaoqu/5011000001434/","id":7,"offers":[{"rooms":3,"size":142.82,"baths":2,"price":1100,"floor":"高层/16层","url":"https://m.fang.com/esf/sh/3_511892384.html?source_page=13","date":"2026-12-12"}],"ring":"内中环间","approx":false},{"name":"古北御庭","district":"浦东","area":"花木","address":"龙汇路55弄","note":"2013年，紧邻龙阳路内环。顶层重点检查屋顶防水与隔热，开窗听车流。","year":2013,"proof":"https://www.taiwu.com/ershoufang/TWS2026121000425.html","metro":"7号线芳华路约676米","lng":121.54469,"lat":31.20134,"loc":"小区参考点","geo":"https://mapcarta.com/W979724356","id":8,"offers":[{"rooms":3,"size":122.29,"baths":2,"price":1056,"floor":"顶层/18层","url":"https://m.fang.com/esf/sh/3_512325265.html","date":"2026-10-10"}],"ring":"内中环间","approx":false},{"name":"乾景雅园","district":"浦东","area":"北蔡","address":"博华路26弄","note":"超预算150万且仅一卫。挂牌较早，先确认在售状态和楼层采光。","year":2016,"proof":"https://www.fang.com/xiaoqu/sh-1211183498/","metro":"7号线芳华路约819米","lng":121.543321,"lat":31.188271,"loc":"小区参考点","geo":"https://sh.lianjia.com/xiaoqu/5011000018399/","id":9,"offers":[{"rooms":3,"size":119.25,"baths":1,"price":1150,"floor":"低层/9层","url":"https://m.fang.com/esf/sh/8_1017300604.html","date":"2025-12-15"}],"ring":"内中环间","approx":false},{"name":"大华斐勒公园","district":"浦东","area":"北蔡","address":"北艾路1643弄、华春路100弄","note":"距地铁近。这套为一卫顶层，核对产证面积及屋顶防水。","year":2018,"proof":"https://www.taiwu.com/ershoufang/TWS2025090300510.html","metro":"13号线华鹏路约269米","lng":121.5198,"lat":31.181468,"loc":"小区参考点","geo":"https://www.taiwu.com/xiaoqu/E00116010.html","id":10,"offers":[{"rooms":3,"size":120,"baths":1,"price":1150,"floor":"顶层/16层","url":"https://m.fang.com/esf/sh/3_513269783.html","date":"2026-12-13"}],"ring":"内中环间","approx":false},{"name":"合生前滩一号（合生时代锦苑）","district":"浦东","area":"杨思","address":"西营南路518弄","note":"2015年。安居客索引报价，详情页需验证，核验码202610998939，先核是否仍售。","year":2015,"proof":"https://www.taiwu.com/ershoufang/TWS2026110100460.html","metro":"6号线灵岩南路约686米","lng":121.484894,"lat":31.154067,"loc":"小区参考点","geo":"https://www.amap.com/place/B00156LUE9","id":11,"offers":[{"rooms":3,"size":144.41,"baths":2,"price":1150,"floor":"高层/20层","url":"https://shanghai.anjuke.com/prop/view/S4206468240088064","date":""}],"ring":"内中环间","approx":false},{"name":"康博名邸","district":"杨浦","area":"东外滩","address":"平凉路1101弄","note":"内环内，社区仅3栋。先凭核验码202508908212确认报价、楼层及是否顶楼。","year":2020,"proof":"https://m.fang.com/xiaoqu/strategy/sh/1210130600.html","metro":"18号线平凉路约682米","lng":121.5294,"lat":31.2644,"loc":"平凉路眉州路附近","geo":"https://ditu.amap.com/place/BV10024900","id":12,"offers":[{"rooms":3,"size":114.86,"baths":2,"price":899,"floor":"高层/8层","url":"https://m.fang.com/esf/sh/3_512524232.html","date":"2026-10-23"},{"size":118.17,"price":899,"rooms":3,"baths":2,"floor":"高层/8层","url":"https://shanghai.anjuke.com/prop/view/S4625199859948553","date":""}],"ring":"内环内","caution":true,"approx":true},{"name":"建发公园首府","district":"杨浦","area":"杨浦公园","address":"控江路669弄","note":"靠近杨浦公园，平台标注2016或2018年。两套117.6㎡价差大，核对具体楼层、车位及房源核验码。","year":2016,"proof":"https://sh.focus.cn/loupan/13195.html","metro":"8号线延吉中路约740米","lng":121.534692,"lat":31.285157,"loc":"小区参考点","geo":"https://sh.lianjia.com/xiaoqu/5011000018378/","id":13,"offers":[{"rooms":3,"size":117.6,"baths":2,"price":920,"floor":"高层/14层","url":"https://m.fang.com/esf/sh/3_511440466.html","date":"2026-08-12"},{"size":115.99,"price":992,"rooms":3,"baths":2,"floor":"低层/14层","url":"https://shanghai.anjuke.com/sale/yangpu-q-yangpugongyuan/m13478-z1-dt1-fl2/","date":""},{"size":117.6,"price":1099,"rooms":3,"baths":2,"floor":"低层/14层","url":"https://sh.5i5j.com/ershoufang/subway/ss782/a5t1/","date":"2026-10-29"}],"ring":"内中环间","caution":true,"approx":false},{"name":"华发公馆","district":"杨浦","area":"隆昌路","address":"隆昌路611号","note":"内中环间，南北通透。安居客列表报价，同小区另有129.55㎡报1170万，先核实差价。","year":2018,"proof":"https://shanghai.anjuke.com/prop/view/S4525966158720008","metro":"12号线隆昌路约209米","lng":121.5396,"lat":31.2783,"loc":"隆昌路站附近","geo":"https://ditu.amap.com/place/BV10039928","id":14,"offers":[{"rooms":3,"size":129.04,"baths":2,"price":1018,"floor":"高层/17层","url":"https://shanghai.anjuke.com/sale/yangpu/a11913-o4-t9-v3-y3/","date":""}],"ring":"内中环间","caution":true,"approx":true},{"name":"弘久·新弘北外滩","district":"虹口","area":"北外滩","address":"保定路118弄","note":"内环内，项目2023年交付，列表标2025年。房天下另有118.1㎡底层1250万，低价先查在售及楼栋。","year":2023,"proof":"https://m.fang.com/xf/sh/1210131608/housedetail.html","metro":"4/12号线大连路约161米","lng":121.5067,"lat":31.2598,"loc":"大连路站附近","geo":"https://gaode.com/place/BV10039931","id":15,"offers":[{"rooms":3,"size":118.75,"baths":2,"price":1100,"floor":"中层/32层","url":"https://shanghai.anjuke.com/sale/hongkou/y1-z1-fv1/","date":""}],"ring":"内环内","caution":true,"approx":true},{"name":"阳光城檀悦101","district":"杨浦","area":"东外滩","address":"河间路88弄","note":"内环内，挂牌标2018年，小区资料为2019年。中楼层，预算需上浮。","year":2018,"proof":"https://www.fang.com/xiaoqu/sh-1210126974/","metro":"12号线宁国路步行约665米","lng":121.5275,"lat":31.266,"loc":"河间路眉州路附近","geo":"https://sh.fang.anjuke.com/loupan/444962/fujin-2109.html","id":16,"offers":[{"rooms":3,"size":118.55,"baths":2,"price":1160,"floor":"中层/20层","url":"https://shanghai.anjuke.com/sale/yangpu-q-pinglianglu/a11912-o4-dt1-fl3/","date":""}],"ring":"内环内","approx":true},{"name":"珠江铂世外滩界","district":"虹口","area":"四川北路","address":"衡水路89弄","note":"内环内，低楼层，超预算。同面积高层另挂1430万，先核实低价和日照。","year":2020,"proof":"https://sh.fang.anjuke.com/loupan/kaipan-430999.html","metro":"10号线四川北路步行约507米","lng":121.4822,"lat":31.2567,"loc":"衡水路附近","geo":"https://ditu.amap.com/place/B0FFF004HV","id":17,"offers":[{"rooms":3,"size":131.67,"baths":2,"price":1178,"floor":"低层/15层","url":"https://shanghai.anjuke.com/sale/hongkou/a11913-b10-t9-y3-dt1/","date":""}],"ring":"内环内","caution":true,"approx":true},{"name":"明园森林都市三期涵翠苑","district":"静安","area":"大宁","address":"广延路1188弄","note":"内中环间，开发商确认2013年交付。简装，面积大，需留翻新预算。","year":2013,"proof":"https://www.mingyuangroup.com/wap/news-1.aspx?Id=1202","metro":"1号线汶水路步行约783米","lng":121.450393,"lat":31.292875,"loc":"小区参考点","geo":"https://www.mingyuangroup.com/wap/news-1.aspx?Id=1202","id":18,"offers":[{"rooms":3,"size":147.9,"baths":2,"price":1068,"floor":"高层/33层","url":"https://sh.5i5j.com/ershoufang/200037264/","date":"2026-10-05"}],"ring":"内中环间","approx":false},{"name":"保利香槟花园","district":"杨浦","area":"东外滩","address":"怀德路383弄、366弄","note":"内环内，挂牌标2014年，小区资料为2015年。先核实具体期数、四房开间及车位是否另计。","year":2014,"proof":"https://www.fang.com/xiaoqu/sh-1211088448/","metro":"18号线平凉路约381米","lng":121.522501,"lat":31.25739,"loc":"小区参考点，分期请按门牌核实","geo":"https://sh.lianjia.com/xiaoqu/5011000015590/","id":19,"offers":[{"rooms":4,"size":119.27,"baths":2,"price":950,"floor":"中层/27层","url":"https://m.fang.com/esf/sh/3_431600768.html?source_page=13","date":"2026-06-30"}],"ring":"内环内","approx":false},{"name":"中海万锦城三期","district":"静安","area":"上海火车站","address":"长兴路168弄","note":"内环内，2014年。房源较早，先核实在售，实地听车站及道路噪声。","year":2014,"proof":"https://www.fang.com/xiaoqu/sh-1211068450/","metro":"上海火车站10口步行约204米","lng":121.457695,"lat":31.252153,"loc":"小区参考点","geo":"https://www.taiwu.com/xiaoqu/E00042249.html","id":20,"offers":[{"rooms":3,"size":140.19,"baths":2,"price":1130,"floor":"中层/38层","url":"https://sh.5i5j.com/ershoufang/165240/r3/","date":"2026-04-03"}],"ring":"内环内","approx":false},{"name":"东外滩1号","district":"杨浦","area":"东外滩","address":"内江路16弄","note":"内中环间，2012年，地铁步行较远。挂牌标题和字段的装修描述冲突，须看现状。","year":2012,"proof":"https://www.fang.com/xiaoqu/sh-1210718342/","metro":"12号线爱国路步行约1.14公里","lng":121.551124,"lat":31.276105,"loc":"小区参考点","geo":"https://www.amap.com/place/B00156O8IM","id":21,"offers":[{"rooms":3,"size":123.7,"baths":2,"price":1115,"floor":"中层/32层","url":"https://sh.5i5j.com/ershoufang/subway/ss782/a5y3/","date":"2026-04-04"}],"ring":"内中环间","approx":false},{"name":"大宁瑞仕花园","district":"静安","area":"大宁","address":"延长中路727弄","note":"内中环间，挂牌标2013年，小区资料为2014年。价格偏低，核实是否含车位及真实楼层。","year":2013,"proof":"https://www.fang.com/xiaoqu/sh-1210934060/","metro":"1号线延长路约1.09公里","lng":121.441685,"lat":31.270228,"loc":"小区参考点","geo":"https://www.taiwu.com/xiaoqu/E00042145.html","id":22,"offers":[{"rooms":3,"size":121.14,"baths":2,"price":800,"floor":"中层/24层","url":"https://m.fang.com/esf/sh/3_512150643.html","date":"2026-09-27"}],"ring":"内中环间","caution":true,"approx":false},{"name":"融创青云壹号","district":"虹口","area":"四川北路","address":"青云路169弄（恒业路360号）","note":"内环内，2023年交付。该套标双卫，同小区114.12㎡另有单卫房源，先核对原始户型和报价。","year":2023,"proof":"https://www.fang.com/xiaoqu/sh-1210131682/","metro":"3/8号线虹口足球场约708米","lng":121.4708,"lat":31.2669,"loc":"青云路恒业路附近","geo":"https://www.amap.com/place/B00155P1YG","id":23,"offers":[{"rooms":3,"size":114,"baths":2,"price":1050,"floor":"高层/18层","url":"https://m.fang.com/esf/sh/3_511936291.html","date":"2026-09-13"}],"ring":"内环内","approx":true},{"name":"徐汇公园道壹号一期","district":"徐汇","area":"龙华","address":"宾阳路18弄","note":"内中环间，低层南北向。核采光、沪闵路噪声和双卫实景。","year":2017,"proof":"https://www.taiwu.com/ershoufang/TWS2022072900590.html","metro":"1/12号线漕宝路站步行约750米","lng":121.430076,"lat":31.165131,"loc":"小区参考点","geo":"https://www.taiwu.com/xiaoqu/E00022243.html","id":24,"offers":[{"rooms":3,"size":117.75,"baths":2,"price":1165,"floor":"低层/15层","url":"https://shanghai.anjuke.com/sale/xuhui/m13479-t9-y3-dt1-fv1/","date":""}],"ring":"内中环间","approx":false},{"name":"徐汇世家花园","district":"徐汇","area":"田林","address":"钦州北路300弄","note":"内中环间，2014年。该户型亦标徐汇玺庭，确认17层楼栋，低层看遮挡。","year":2014,"proof":"https://www.taiwu.com/zufang/TWZ2026081600809-1.html","metro":"9/15号线桂林路站约645米","lng":121.413701,"lat":31.183281,"loc":"小区参考点","geo":"https://www.taiwu.com/xiaoqu/E00022238.html","id":25,"offers":[{"rooms":3,"size":123.85,"baths":2,"price":972,"floor":"低层/17层","url":"https://shanghai.anjuke.com/sale/xuhui/a11913-dt1-up255/","date":""},{"rooms":3,"size":122.16,"baths":1,"price":980,"floor":"低层/35层","url":"https://sh.5i5j.com/ershoufang/200012536/","date":"2025-05-29"}],"ring":"内中环间","approx":false},{"name":"华悦家园","district":"徐汇","area":"漕河泾","address":"虹漕路19弄","note":"内中环间，2014年且仅一卫。距站较近，核楼栋到地铁的步行路线。","year":2014,"proof":"https://www.taiwu.com/zufang/TWZ2026121700519-1.html","metro":"12号线虹漕路站约170米","lng":121.404897,"lat":31.167525,"loc":"小区参考点","geo":"https://ditu.amap.com/place/B00156O7ZR","id":26,"offers":[{"rooms":3,"size":122.08,"baths":1,"price":950,"floor":"高层/13层","url":"https://shanghai.anjuke.com/sale/xuhui/a11913-b10-m13470_13478-o1-t9/","date":""}],"ring":"内中环间","approx":false},{"name":"浦江公寓（外滩公馆）","district":"黄浦","area":"董家渡","address":"薛家浜路159弄","note":"内环内，2015年。该套低于同小区相近面积报价，楼层信息矛盾。须先核价及房源码202610640102。","year":2015,"proof":"https://www.fang.com/xiaoqu/sh-1211134136/","metro":"4号线南浦大桥站约480米","lng":121.498371,"lat":31.213684,"loc":"小区参考点","geo":"https://sh.lianjia.com/xiaoqu/5011000001159/","id":27,"offers":[{"rooms":3,"size":143,"baths":2,"price":1070,"floor":"楼层待核/35层","url":"https://m.fang.com/esf/sh/3_513178633.html","date":"2026-12-06"}],"ring":"内环内","caution":true,"approx":false},{"name":"古北中央萃","district":"闵行","area":"金虹桥","address":"吴中路465弄","note":"房龄新，低层看前排遮挡，实走至地铁站。","year":2024,"proof":"https://mobile.anjuke.com/esf/mgw-cm1894382/","metro":"15号线吴中路站步行约1.1公里","lng":121.403024,"lat":31.185995,"loc":"小区参考点","geo":"https://www.taiwu.com/xiaoqu/E00084026.html","id":28,"offers":[{"rooms":3,"size":125.15,"baths":2,"price":1099,"floor":"低层/29层","url":"https://sh.5i5j.com/ershoufang/subway/sl1801/v1v2y1/","date":"2026-12-11"}],"ring":"内中环间","approx":false},{"name":"金科新弘古北天御","district":"闵行","area":"金虹桥","address":"吴中路389弄","note":"约2021至2022年建成。两个1020万的样本面积接近，先核房源码、楼栋及车位归属，实听吴中路车流声。","year":2021,"proof":"https://sh.5i5j.com/ershoufang/subway/ss3333/q1t16y2/","metro":"15号线吴中路站步行约575米","lng":121.406738,"lat":31.187753,"loc":"吴中路389弄附近","geo":"https://www.taiwu.com/xiaoqu/E00082710.html","id":29,"offers":[{"size":122.68,"price":1020,"rooms":3,"baths":2,"floor":"中层/17层","url":"https://shanghai.anjuke.com/sale/minhang/a11913-d3-l9-y2-dt1/","date":""},{"size":123.71,"price":1020,"rooms":3,"baths":2,"floor":"中层/17层","url":"https://shanghai.anjuke.com/sale/minhang/d3-z1-dt1-fl3/","date":""},{"rooms":3,"size":124.36,"baths":2,"price":1111,"floor":"低层/20层","url":"https://www.taiwu.com/ershoufang/TWS2026032200291.html","date":"2026-03-26"}],"ring":"内中环间","approx":true},{"name":"中骏天悦","district":"普陀","area":"真如","address":"固川路166弄","note":"2018年取得交付许可，平台也有标注2019年。116.61㎡样本曾以两个价格发布，已按核验码合并，需核实最新价格。","year":2018,"proof":"https://www.shpt.gov.cn/zhengwu/zcjfsy-zcjs/2024/108/178672.html","metro":"真如站步行约950米","lng":121.398316,"lat":31.256846,"loc":"小区参考点","geo":"https://www.taiwu.com/xiaoqu/E00051485.html","id":30,"offers":[{"size":116.61,"price":1068,"rooms":3,"baths":2,"floor":"高层/10层","url":"https://m.fang.com/esf/sh/3_429882381.html?source_page=13","date":"2026-07-17"},{"rooms":3,"size":116.7,"baths":2,"price":1160,"floor":"中层/10层","url":"https://sh.58.com/ershoufang/4808989768854538x.shtml","date":""}],"ring":"内中环间","caution":true,"approx":false},{"name":"申兴华庭","district":"普陀","area":"真如","address":"宁川路139弄","note":"小区有动迁安置背景，报价偏低，核对房源核验码202610591360及可交易性。","year":2017,"proof":"https://www.shpt.gov.cn/zhengwu/zcjfsy-zcjs/2024/108/178668.html","metro":"中宁路站约580米","lng":121.414,"lat":31.2503,"loc":"宁川路石泉路附近","geo":"https://www.amap.com/place/BV09364490","id":31,"offers":[{"rooms":3,"size":124.22,"baths":2,"price":765,"floor":"低层/24层","url":"https://shanghai.anjuke.com/prop/view/S4657565557383182","date":""},{"size":124.22,"price":920,"rooms":3,"baths":2,"floor":"低层/24层","url":"https://m.fang.com/esf/sh/3_513090849.html?source_page=13","date":"2026-11-30"}],"ring":"内中环间","more":"https://www.shpt.gov.cn/tzdt-ys/20231213/929965.html","caution":true,"approx":true},{"name":"苏河晏","district":"普陀","area":"光新","address":"碌曲路29弄","note":"128㎡中间户参考1174–1381万元，只取区间下限。三批次12月20日结束认购，计划12月29日开盘，需核实余房。","year":null,"proof":"https://www.shobserver.cn/sgh/detail?id=4076215","metro":"3、4、11、14号线曹杨路站","info":"https://m.fang.com/xf/sh/1210224130_dt66148662.html","kind":"新房","lng":121.418328,"lat":31.246532,"loc":"碌曲路29弄一带","geo":"https://www.xyzfang.com/node/2066","id":32,"offers":[{"rooms":4,"size":128,"baths":2,"price":1174,"floor":"晏和中间户","url":"https://mfang.58.com/sh/loupan/59120656/huxing/","date":"","sourceType":"参考起价"}],"ring":"内中环间","more":"https://m.fang.com/xf/sh/1210224130_dt66148662.html","approx":true},{"name":"浦发莲园","district":"浦东","area":"北蔡","address":"莲园路465号","note":"133㎡三房双卫，三开间朝南。吉屋按9万元/㎡报价。12月8日项目动态称只剩少量房源，须核实具体楼层及总价。","year":null,"proof":"https://sh.newhouse.fang.com/loupan/1210202142/housedetail.htm","metro":"18号线北中路站","info":"https://sh.newhouse.fang.com/loupan/1210202142/dongtai/all/","kind":"新房","lng":121.5513,"lat":31.1878,"loc":"莲园路莲中路附近","geo":"https://m.sohu.com/a/1030355550_121657701/","id":33,"offers":[{"rooms":3,"size":133,"baths":2,"price":1197,"floor":"楼层待核","url":"https://sh.jiwu.com/loupan/1649951.html","date":"","sourceType":"参考总价"}],"ring":"内中环间","more":"https://sh.newhouse.fang.com/loupan/1210202142/dongtai/all/","approx":true},{"name":"香溢花城三期","district":"普陀","area":"光新","address":"石泉东路168弄","note":"近内环。三期于2018年交付，优先核实石泉东路168弄37至47号单号。不同平台总层数可能有差异，到场听卧室噪声，确认车位是否随房。","year":2018,"proof":"https://www.shpt.gov.cn/yaowen/20261117/974523.html","metro":"3/4号线中潭路站步行约780米","lng":121.431029,"lat":31.256812,"loc":"小区参考点","geo":"https://www.taiwu.com/xiaoqu/E00051745.html","id":34,"offers":[{"rooms":3,"size":146.86,"baths":2,"price":1158,"floor":"中层/24层","url":"https://sh.5i5j.com/ershoufang/subway/ss555/a6p8/","date":"2026-08-06"},{"size":154.78,"price":1190,"rooms":3,"baths":2,"floor":"高层/24层","url":"https://sh.5i5j.com/ershoufang/subway/ss616/a7r3y3/","date":"2025-05-22","sourceType":"早期挂牌"}],"ring":"内中环间","more":"https://www.shpt.gov.cn/zhengwu/spfys-zcjs/2024/108/178667.html","approx":false},{"name":"香溢花城二期","district":"普陀","area":"光新","address":"石泉东路168弄","note":"与三期同一门牌。二期2014年建成，这套面积比三期小，挂牌较早，先确认是否仍在售。","year":2014,"proof":"https://www.shpt.gov.cn/yaowen/20261117/974523.html","metro":"3/4号线中潭路站步行约780米","lng":121.431454,"lat":31.257335,"loc":"小区参考点","geo":"https://www.taiwu.com/xiaoqu/E00051759.html","id":35,"offers":[{"rooms":3,"size":128.73,"baths":2,"price":1135,"floor":"高层/22层","url":"https://sh.5i5j.com/ershoufang/subway/ss616/a5r3y3/","date":"2026-01-08"}],"ring":"内中环间","approx":false},{"name":"誉静安88","district":"静安","area":"西藏北路","address":"中山北路188弄","note":"内环内，88地块B户型。2026年6月公示价格，仅作预算参考。需另核剩余房号、交付日期和低楼层视野。","year":null,"proof":"https://m.fang.com/xf/sh/1210223170/dongtai.htm?type=open","metro":"8号线西藏北路站附近","info":"https://m.fang.com/xf/sh/1210223170.html","kind":"新房","lng":121.466,"lat":31.2661,"loc":"西藏北路站东侧附近","geo":"https://ditu.amap.com/place/BV10039913","id":36,"offers":[{"rooms":3,"size":112.33,"baths":2,"price":1036.46,"floor":"低层 · B户型","url":"https://shanghaihabitat.com/zh/new-homes/yu-jingan-88/","date":"2026-06","sourceType":"历史公示价"}],"ring":"内环内","more":"https://m.fang.com/xf/sh/1210223170.html","approx":true}];
+const RINGS={"inner":[[[31.20928,121.49691],[31.20982,121.49452],[31.20366,121.48555],[31.19667,121.46536],[31.18935,121.45331],[31.18702,121.44582],[31.18048,121.43746],[31.18003,121.43513],[31.1849,121.42131],[31.20113,121.40922],[31.20591,121.4076],[31.20952,121.40726],[31.21319,121.40831],[31.21916,121.40624],[31.2272,121.40645],[31.23109,121.40559],[31.23498,121.40677],[31.2411,121.41126],[31.24863,121.42459],[31.25589,121.43224],[31.25902,121.44034],[31.2627,121.45706],[31.26635,121.46513],[31.27228,121.47142],[31.27901,121.47461],[31.28114,121.47788],[31.2863,121.47876],[31.28764,121.4798],[31.28768,121.49225],[31.28924,121.49547],[31.28935,121.49813],[31.28663,121.50934],[31.28938,121.49973],[31.2894,121.49579],[31.28775,121.49211],[31.28769,121.47972],[31.28639,121.47868],[31.28113,121.47777],[31.27906,121.47453],[31.27235,121.47136],[31.26642,121.46507],[31.26257,121.4564],[31.25911,121.44029],[31.25575,121.43177],[31.2487,121.42453],[31.24113,121.41115],[31.23522,121.4068],[31.23109,121.40548],[31.22749,121.40633],[31.21915,121.40615],[31.21314,121.40815],[31.20736,121.40732],[31.20142,121.40892],[31.18482,121.42127],[31.17989,121.43531],[31.18042,121.43752],[31.18724,121.44647],[31.18926,121.45336],[31.19699,121.46635],[31.20351,121.48542],[31.20944,121.49426]],[[31.20336,121.51469],[31.19978,121.53046],[31.19969,121.53631],[31.20082,121.54045],[31.2055,121.55034],[31.20664,121.56176],[31.20934,121.56839],[31.21254,121.57035],[31.22937,121.56613],[31.24193,121.56065],[31.24984,121.55263],[31.25289,121.547],[31.26174,121.53584],[31.27449,121.52693],[31.27954,121.52152],[31.28698,121.51807],[31.28799,121.51532],[31.28665,121.50964],[31.28793,121.51543],[31.28724,121.51772],[31.2795,121.52144],[31.27477,121.52659],[31.26159,121.53583],[31.25279,121.5469],[31.24878,121.55374],[31.2427,121.55975],[31.22972,121.56589],[31.21386,121.56944],[31.20972,121.56738],[31.20696,121.56215],[31.2056,121.55031],[31.19972,121.5373],[31.19948,121.53158],[31.20325,121.51468]]],"middle":[[[31.1415,121.43815],[31.14515,121.44761],[31.14525,121.45392],[31.14765,121.46812],[31.14518,121.44705],[31.14036,121.43547],[31.13605,121.41977],[31.13394,121.4155],[31.13421,121.41358],[31.14116,121.40823],[31.16421,121.39802],[31.17083,121.39405],[31.18916,121.38804],[31.19639,121.38374],[31.20573,121.37993],[31.21169,121.37348],[31.21437,121.37186],[31.22746,121.37237],[31.23323,121.37487],[31.23717,121.37806],[31.25347,121.38682],[31.25812,121.38789],[31.27103,121.38874],[31.28735,121.39951],[31.28899,121.4017],[31.29013,121.42114],[31.29655,121.45477],[31.29171,121.47128],[31.29149,121.47488],[31.3084,121.53208],[31.30923,121.53904],[31.30746,121.54089],[31.30109,121.54085],[31.29342,121.54566],[31.28834,121.55184],[31.28095,121.55447],[31.2755,121.55802],[31.26897,121.56608],[31.26116,121.57297],[31.259,121.57601],[31.25734,121.58084],[31.25259,121.58647],[31.23916,121.59871],[31.23746,121.60188],[31.23363,121.61585],[31.23198,121.61837],[31.22925,121.62037],[31.20366,121.62087],[31.18694,121.61815],[31.18321,121.61523],[31.17633,121.59892],[31.17325,121.58595],[31.16802,121.57236],[31.1658,121.56422],[31.16295,121.54571],[31.15185,121.51162],[31.14984,121.48268],[31.14765,121.46812]],[[31.30935,121.53556],[31.29166,121.47472],[31.29194,121.4713],[31.29647,121.45741],[31.29673,121.45461],[31.29029,121.42111],[31.28906,121.4013],[31.28744,121.39934],[31.27134,121.38866],[31.25814,121.38773],[31.25289,121.38644],[31.23728,121.37793],[31.2333,121.37473],[31.22751,121.37217],[31.21442,121.37166],[31.21161,121.37335],[31.20564,121.37979],[31.1963,121.38364],[31.1895,121.38774],[31.17188,121.39339],[31.16401,121.39798],[31.14094,121.40811],[31.13449,121.41305],[31.13376,121.41519],[31.13595,121.41982],[31.14027,121.4355],[31.14517,121.44706],[31.1476,121.46868],[31.14979,121.48348],[31.15173,121.51168],[31.16225,121.54371],[31.16586,121.56511],[31.17316,121.58605],[31.17565,121.59726],[31.18048,121.61024],[31.1835,121.61587],[31.18601,121.61794],[31.2043,121.62103],[31.22674,121.62103],[31.23067,121.61967],[31.23381,121.6157],[31.23882,121.59942],[31.25343,121.58574],[31.25744,121.58095],[31.25912,121.57609],[31.26214,121.57203],[31.26742,121.56771],[31.27701,121.55647],[31.28035,121.55462],[31.28825,121.55211],[31.29351,121.54582],[31.30134,121.54093],[31.30831,121.54065],[31.30933,121.53908],[31.30935,121.53556]],[[31.14147,121.43846],[31.14512,121.44764],[31.14527,121.45392],[31.14751,121.46813]]]};
 'use strict';
 const $=id=>document.getElementById(id), icons={
 star:'M12 3l2.9 5.9 6.5 1-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5-4.7-4.6 6.5-1Z',info:'M12 8h.01M12 11v5M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',search:'M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0',refresh:'M4 10a8 8 0 1 1 2 8M4 4v6h6',fit:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',minus:'M5 12h14',plus:'M5 12h14M12 5v14',x:'M5 5l14 14M5 19L19 5',back:'m14 5-7 7 7 7',map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15',list:'M4 6h1m4 0h12M4 12h1m4 0h12M4 18h1m4 0h12',share:'M8 10l8-5M8 14l8 5M9 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0'};
 const icon=k=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
 document.querySelectorAll('[data-i]').forEach(e=>e.outerHTML=icon(e.dataset.i));
-const map=$('map'),small=()=>matchMedia('(max-width:760px)').matches,priceColor=p=>p<=1000?'#007c6b':p<=1100?'#4f5aaa':'#b45425';
-let favorites=new Set(),rows=[],selected=null,detailOrigin=null,listMode=false,toastTimer,live=false;
+const small=()=>matchMedia('(max-width:760px)').matches,priceColor=p=>p<=1000?'#007c6b':p<=1100?'#4f5aaa':'#b45425';
+let favorites=new Set(),rows=[],selected=null,detailOrigin=null,listMode=false,toastTimer;
 try{favorites=new Set(JSON.parse(localStorage.getItem('fx-faves')||'[]').filter(v=>DATA.some(x=>x.name===v)))}catch{}
 function notify(msg){$('hint').textContent=msg;$('hint').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('hint').hidden=true,3000)}
 const btnOn=id=>$(id).classList.contains('on'),toggle=(id,val)=>{$(id).classList.toggle('on',val);$(id).setAttribute('aria-pressed',String(val))};
@@ -1275,31 +153,45 @@ function displayInfo(x){
  const tags=[x.district+' · '+x.area,x.ring,year(x)];
  if(x.kind)tags.push('核实余房');else if(x.year<2016)tags.push('楼龄较早');
  if(x.h.price>1100)tags.push('超过 1100 万');if(x.h.baths===1)tags.push('单卫');if(x.caution)tags.push('报价待核');
- d.innerHTML='<div class="dtop line"><button id="back">'+icon('back')+'返回'+(listMode?'列表':'地图')+'</button><button class="push smallbtn" id="share">'+icon('share')+'分享</button>'+star(x)+'</div><div class="detailBody"><h2>'+x.name+'</h2><div class="addr">'+x.address+'　·　'+x.metro+'</div><div>'+tags.map((t,i)=>'<span class="badge '+(i<3?'ok':'warn')+'">'+t+'</span>').join('')+'</div><div class="quick">'+ext(u,icon('map')+'高德查位置','btn')+ext(x.h.url,'原始报价','btn')+'</div><h3>户型与价格 <span class="sub">'+x.options.length+' 条符合筛选</span></h3>'+
+ d.innerHTML='<div class="dtop line"><button id="back">'+icon('back')+'返回'+(listMode?'列表':'地图')+'</button><button class="push smallbtn" id="share">'+icon('share')+'分享</button>'+star(x)+'</div><div class="detailBody"><h2>'+x.name+'</h2><div class="addr">'+x.address+'　·　'+x.metro+'</div><div>'+tags.map((t,i)=>'<span class="badge '+(i<3?'ok':'warn')+'">'+t+'</span>').join('')+'</div><div class="flat '+(x.approx?'near':'')+'"><span>'+(x.approx?'○ 约略位置 · '+x.loc:'● '+x.loc)+'</span><button id="locate">'+icon('fit')+'查看周边</button></div>'+nearby(x)+'<div class="quick">'+ext(u,icon('map')+'高德查位置','btn')+ext(x.h.url,'原始报价','btn')+'</div><h3>户型与价格 <span class="sub">'+x.options.length+' 条符合筛选</span></h3>'+
  x.options.map(h=>'<div class="offer" style="--color:'+priceColor(h.price)+'"><div class="spread">'+money(h)+'<span>'+unit(h)+' 万/㎡</span></div><div class="line">'+h.size+' ㎡　'+layout(h)+'　<span class="sub">'+h.floor+'</span></div><div class="spread priceLink"><span class="sub">'+(h.date?h.date+' ':'')+(h.sourceType||'挂牌样本')+'</span>'+ext(h.url,source(h.url))+'</div></div>').join('')+
- '<h3>实看要点</h3><p class="txt soft">'+x.note+'</p><div class="refs">'+(x.proof!==x.h.url?ext(x.proof,'补充资料'):'')+(x.plan?ext(x.plan,'户型参考图'):'')+(x.more?ext(x.more,'对照来源'):'')+(x.geo?ext(x.geo,'定位参考'):'')+'</div><div class="footnote">点位参考 · '+x.loc+'，仅作区域示意。<br>来源可能为平台列表，请按面积核对。报价有时效性，须确认当前在售状态和产权信息。'+(x.offers.length>x.options.length?'当前条件已隐藏其他报价。':'')+'</div></div>';
+ '<h3>实看要点</h3><p class="txt soft">'+x.note+'</p><div class="refs">'+(x.proof!==x.h.url?ext(x.proof,'补充资料'):'')+(x.plan?ext(x.plan,'户型参考图'):'')+(x.more?ext(x.more,'对照来源'):'')+(x.geo?ext(x.geo,'定位参考'):'')+'</div><div class="footnote">地图点位不对应具体楼栋或出入口。<br>来源可能为平台列表，请按面积核对。报价有时效性，须确认当前在售状态和产权信息。'+(x.offers.length>x.options.length?'当前条件已隐藏其他报价。':'')+'</div></div>';
  d.hidden=false;
+ $('locate').onclick=()=>focusPlace(x);$('locate').hidden=!view;
  $('back').onclick=()=>closeDetail();
  $('share').onclick=async()=>{if(location.protocol==='file:'){try{await navigator.clipboard.writeText(x.name+' · 上海市'+x.address+' '+x.h.url);notify('小区与来源已复制')}catch{prompt('复制房源地址',x.h.url)}return}try{await navigator.clipboard.writeText(location.href);notify('已复制本小区的链接')}catch{prompt('复制链接',location.href)}};
 }
 function setHash(val){try{history.replaceState(null,'',location.href.split('#')[0]+(val?'#'+encodeURIComponent(val):''))}catch{}}
-function choose(id,hash=true){
+function choose(id,hash=true,fromMap=false){
  const x=rows.find(x=>x.id===+id);if(!x)return;
- if(!selected)detailOrigin=[cx,cy,z]; selected=x;
+ if(!selected){
+  detailOrigin=view?{center:view.getCenter(),zoom:view.getZoom()}:null;
+  selectedFromMap=fromMap&&!small();
+ }
+ selected=x;
  $('main').classList.add('selected');$('main').classList.remove('showlist');$('list').inert=true;$('summary').inert=true;
+ syncSize();
+ if(view&&(!fromMap||small())){
+  const target=fromMap?view.getZoom():Math.max(view.getZoom(),x.approx?15:16);
+  view.setView(pos(x),target,{animate:false});
+ }
+ captions();
  displayInfo(x);$('detail').scrollTop=0;
  if(hash)setHash(x.name);
- cx=x.lng;cy=merc(x.lat);z=live?Math.max(z,14.1):small()?12.7:12.55;paint(true);$('back').focus({preventScroll:true});
+ $('back').focus({preventScroll:true});
 }
 function closeDetail(draw=true){
  selected=null;$('detail').hidden=true;$('detail').innerHTML='';$('main').classList.remove('selected');$('main').classList.toggle('showlist',listMode);$('list').inert=false;$('summary').inert=false;setHash('');
- if(detailOrigin)[cx,cy,z]=detailOrigin;detailOrigin=null;if(draw)paint(true);
+ syncSize();
+ if(view&&detailOrigin&&!selectedFromMap&&draw)view.setView(detailOrigin.center,detailOrigin.zoom,{animate:false});
+ detailOrigin=null;selectedFromMap=false;if(draw)captions();
 }
 function render(recenter=true){
  if(selected)closeDetail(false);
  rows=filterData();drawList();$('list').scrollTop=0;
  ['budget','size','dist'].forEach(id=>$(id).classList.toggle('on',$(id).selectedIndex!==0));
- if(recenter)fit();else paint(true);
+ if(recenter)fit();
+ renderPins();
 }
 function reset(){
  ['budget','size','dist','sort'].forEach(id=>$(id).selectedIndex=0);$('query').value='';toggles.forEach(t=>toggle(t,false));render()
@@ -1311,123 +203,133 @@ function favorite(id){
  rows=filterData();drawList();
  if(selected&&!rows.some(x=>x.id===selected.id))closeDetail(false);
  else if(selected){let s=$('detail').scrollTop;displayInfo(selected);$('detail').scrollTop=s}
- paint(true)
+ renderPins()
 }
 for(const d of [...new Set(DATA.map(x=>x.district))].sort((a,b)=>a.localeCompare(b,'zh-CN')))$('dist').add(new Option(d,d));
 $('query').oninput=()=>render();['dist','budget','size'].forEach(id=>$(id).onchange=()=>render());
 $('sort').onchange=()=>render(false);toggles.forEach(id=>$(id).onclick=()=>{toggle(id,!btnOn(id));render()});
 $('clear').onclick=reset;$('home').onclick=e=>{e.preventDefault();listMode=false;$('main').classList.remove('showlist');reset()};
-$('switch').onclick=()=>{listMode=!listMode;$('main').classList.toggle('showlist',listMode);drawList();paint(true)};
+$('switch').onclick=()=>{listMode=!listMode;$('main').classList.toggle('showlist',listMode);drawList();syncSize()};
 $('info').onclick=()=>$('guide').showModal();$('dismiss').onclick=()=>$('guide').close();
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.star)favorite(b.dataset.star);else if(b.dataset.open)choose(b.dataset.open);else if(b.dataset.zoom){cx=Number(b.dataset.lon);cy=Number(b.dataset.my);z=Math.max(13.35,z+.9);paint(true)}else if(b.dataset.pin)choose(b.dataset.pin)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.star)favorite(b.dataset.star);else if(b.dataset.open)choose(b.dataset.open);else if(b.dataset.near)choose(b.dataset.near,true,true)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected&&!$('guide').open)closeDetail()});
-const merc=lat=>180/Math.PI*Math.asinh(Math.tan(lat*Math.PI/180));
-const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),scale=()=>256*2**z/360;
-let cx=121.47,cy=merc(31.23),z=11.5,drawID=0,initialized=false;
-const size=()=>[map.clientWidth,map.clientHeight];
+// Each address has one geographic anchor. Only Leaflet positions the anchor.
+const pos=x=>[x.lat,x.lng];
+const pins=new Map();
+let view,tiles,roads,previousWidth,previousHeight,selectedFromMap=false;
+function initView(){
+ if(!window.L){$('mapmsg').textContent='地图组件加载失败，仍可浏览列表';$('maperror').hidden=false;$('retry').onclick=()=>location.reload();return}
+ view=L.map('canvas',{
+  center:[31.23,121.47],zoom:12,minZoom:10,maxZoom:19,zoomSnap:.25,zoomDelta:1,
+  zoomControl:false,attributionControl:false,zoomAnimation:false,fadeAnimation:false,
+  maxBounds:[[30.80,120.85],[31.68,122.10]],maxBoundsViscosity:.95,trackResize:false
+ });
+ L.control.scale({position:'bottomleft',imperial:false,maxWidth:85}).addTo(view);
+ tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  noWrap:true,maxZoom:19,attribution:'© OpenStreetMap contributors',updateWhenIdle:true,keepBuffer:2
+ });
+ function checkTiles(){
+  // Ignore unloaded tiles from earlier views.
+  const images=[...$('canvas').querySelectorAll('.leaflet-tile')];
+  const bad=images.filter(img=>img.complete&&!img.naturalWidth).length;
+  $('maperror').hidden=!bad;
+  if(bad)$('mapmsg').textContent=bad===images.length?'街道地图暂未加载，请检查网络':'部分地图暂未加载';
+ }
+ tiles.on('load',checkTiles).on('loading',()=>{$('maperror').hidden=true});
+ $('retry').onclick=()=>{$('maperror').hidden=true;tiles.redraw()};
+ window.addEventListener('online',()=>{if(!$('maperror').hidden)tiles.redraw()});
+ roads=L.layerGroup();
+ for(const [key,color] of [['inner','#cb6329'],['middle','#057e75']]){
+  L.polyline(RINGS[key],{interactive:false,weight:3,color,opacity:.82,lineJoin:'round',lineCap:'round'}).addTo(roads);
+ }
+ view.on('zoomend',()=>{ringVisibility();captions()});
+ // Use the same center before and after changes to the visible map container.
+ previousWidth=$('canvas').clientWidth;previousHeight=$('canvas').clientHeight;
+ if(window.ResizeObserver)new ResizeObserver(syncSize).observe($('canvas'));
+ else window.addEventListener('resize',syncSize);
+ $('labels').onclick=()=>{toggle('labels',!btnOn('labels'));captions()};
+ $('rings').onclick=()=>{toggle('rings',!btnOn('rings'));ringVisibility()};
+ $('fit').onclick=()=>{if(selected)closeDetail(false);listMode=false;$('main').classList.remove('showlist');drawList();syncSize();fit()};
+ $('plus').onclick=()=>view.zoomIn();$('minus').onclick=()=>view.zoomOut();
+}
+function syncSize(){
+ if(!view)return;
+ const w=$('canvas').clientWidth,h=$('canvas').clientHeight;
+ if(!w||!h||w===previousWidth&&h===previousHeight)return;
+ previousWidth=w;previousHeight=h;
+ view.invalidateSize({animate:false,pan:true});
+ captions();
+}
+function ringVisibility(){
+ if(!view)return;
+ const street=view.getZoom()>13.5;
+ const show=btnOn('rings')&&!street;
+ $('rings').hidden=street;
+ if(view.hasLayer(roads)!==show)show?roads.addTo(view):roads.remove();
+}
 function fit(){
- let [w,h]=size(),xs=rows.map(x=>x.lng),ys=rows.map(x=>merc(x.lat));
- if(!w||!h)return;
- const lo=Math.min(...xs),hi=Math.max(...xs),bottom=Math.min(...ys),top=Math.max(...ys);
- cx=rows.length?(lo+hi)/2:121.47;cy=rows.length?(bottom+top)/2:merc(31.23);
- let s=Math.min(Math.max(170,w-(small()?116:200))/Math.max(.052,hi-lo),Math.max(135,h-(small()?246:170))/Math.max(.066,top-bottom));
- z=clamp(Math.log2(s*360/256),10.25,13.1);if(!rows.length)z=11.25;
- if(small())cy-=18/scale();paint(true);
+ if(!view)return;
+ syncSize();
+ if(!rows.length){view.setView([31.23,121.47],12);return}
+ const narrow=small(),short=previousHeight<390;
+ view.fitBounds(L.latLngBounds(rows.map(pos)),{
+  paddingTopLeft:[narrow?40:59,short?45:87],paddingBottomRight:[narrow?47:70,short?48:narrow?125:80],
+  maxZoom:rows.length===1?16:17,animate:false
+ });
 }
-function zoom(delta,px=map.clientWidth/2,py=map.clientHeight/2){
- const before=scale();z=clamp(z+delta,10,16.5);
- cx+=(px-map.clientWidth/2)*(1/before-1/scale());cy-=(py-map.clientHeight/2)*(1/before-1/scale());paint()
-}
-function paint(renew=false){
- const [w,h]=size();if(!w||!h)return;
- const s=scale(),x0=w/2+(121-cx)*s,y0=h/2+(cy-merc(31.23))*s+230*s*.001169;
- $('world').style.transform='translate('+x0+'px,'+y0+'px) scale('+s/1000+','+(-s*.001169)+')';
- $('base').style.opacity=live?'.75':'1';
- if(live)drawTiles(w,h,s);
- const grouped=small()&&!selected&&rows.length>9&&z<13.2;
- const groups=new Map(),peers=new Set();
- if(grouped){
-  for(const a of rows){
-   if(peers.has(a.id))continue;
-   const near=rows.filter(b=>a.id!==b.id&&!peers.has(b.id)&&Math.hypot((a.lng-b.lng)*s,(merc(a.lat)-merc(b.lat))*s)<(w<350?47:37));
-   if(near.length){groups.set(a.id,[a,...near]);near.forEach(x=>peers.add(x.id))}
-  }
+function renderPins(){
+ if(!view)return;
+ for(const m of pins.values())m.remove();
+ pins.clear();
+ for(const x of rows){
+  const h=x.h,name=x.name+' '+h.price+' 万元'+(x.approx?'，位置约略':'');
+  const html='<span class="dot"></span><span class="marker">'+(favored(x)?'<b>★</b>':'')+(h.price%1?'约':'')+Math.round(h.price)+'<small>万'+(h.sourceType==='参考起价'?'起':'')+'</small><span class="pinlabel">'+x.name+(x.approx?' · 约':'')+'</span></span>';
+  const m=L.marker(pos(x),{
+   icon:L.divIcon({className:'geo-pin'+(x.approx?' rough':''),iconSize:[22,22],iconAnchor:[11,11],html}),
+   alt:name,keyboard:true,autoPanOnFocus:false,bubblingMouseEvents:false
+  }).addTo(view);
+  const el=m.getElement();
+  el.dataset.pin=x.id;el.setAttribute('aria-label',name);
+  el.style.setProperty('--color',priceColor(h.price));
+  m.on('click',()=>choose(x.id,true,true));
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();choose(x.id,true,true)}});
+  el.onmouseenter=()=>highlight(x.id,true);el.onmouseleave=()=>highlight(x.id,false);
+  pins.set(x.id,m);
  }
- const groupKey=JSON.stringify([...groups].map(([k,v])=>[k,v.map(x=>x.id)]));
- if(renew||$('dots').dataset.groups!==groupKey){
-  $('dots').dataset.groups=groupKey;
-  $('dots').innerHTML=rows.map(x=>groups.has(x.id)?'<button class="marker cluster" data-pin="'+x.id+'" data-zoom="1" aria-label="放大查看附近 '+groups.get(x.id).length+' 个小区" style="--color:#143d3b">'+groups.get(x.id).length+'<small>小区 ＋</small><span class="pinlabel">放大查看</span></button>':'<button class="marker '+(selected?.id===x.id?'active':'')+'" data-pin="'+x.id+'" aria-label="'+x.name+' '+x.h.price+'万元" style="--color:'+priceColor(x.h.price)+'">'+(favored(x)?'<b>★</b>':'')+(x.h.price%1?'约':'')+Math.round(x.h.price)+'<small>万'+(x.h.sourceType==='参考起价'?'起':'')+'</small><span class="pinlabel">'+x.name+'</span></button>').join('');
-  for(const b of $('dots').children){b.onmouseenter=()=>highlight(b.dataset.pin,true);b.onmouseleave=()=>highlight(b.dataset.pin,false)}
- }
- let lines='',plotted=[],mw=small()?61:72,mh=small()?30:35;
- let pins=rows.map((a,i)=>({a,i,x:w/2+(a.lng-cx)*s,y:h/2+(cy-merc(a.lat))*s}));
- pins.sort((a,b)=>(b.a.id===selected?.id)-(a.a.id===selected?.id)||a.x-b.x);
- const block=(x,y)=>x<mw/2+4||x>w-mw/2-4||y<19||y>h-22||y<76&&x<205||y<66&&x>w-52||x>w-85&&y>h-(small()?215:177)||!selected&&(y>h-78&&x<342||small()&&y>h-121&&Math.abs(x-w/2)<98);
- for(const p of pins){
-  let {a,x,y,i}=p,b=$('dots').children[i];if(!b)continue;
-  if(peers.has(a.id)){b.hidden=true;continue}
-  if(groups.has(a.id)){
-   const list=groups.get(a.id);
-   x=w/2+(list.reduce((n,v)=>n+v.lng,0)/list.length-cx)*s;
-   y=h/2+(cy-list.reduce((n,v)=>n+merc(v.lat),0)/list.length)*s;
-   b.dataset.lon=cx+(x-w/2)/s;b.dataset.my=cy-(y-h/2)/s;
-  }
-  b.hidden=x<-5||x>w+5||y<-6||y>h+5;if(b.hidden)continue;
-  let left=x,top=y,found=false;
-  for(let r=0;r<14&&!found;r++){
-   for(let j=0;j<(r?16:1);j++){
-    const dx=Math.sin(j*Math.PI/8)*r*mw*.52,dy=Math.cos(j*Math.PI/8)*r*mh*.57;
-    if(block(x+dx,y+dy)||plotted.some(v=>Math.abs(v[0]-x-dx)<mw&&Math.abs(v[1]-y-dy)<mh))continue;
-    left=x+dx;top=y+dy;found=true;break
-   }
-  }
-  if(!found&&small()&&selected&&a.id!==selected.id){b.hidden=true;continue}
-  plotted.push([left,top]);b.style.left=left+'px';b.style.top=top+'px';
-  const lbl=b.firstElementChild?.classList.contains('pinlabel')?b.firstElementChild:b.lastElementChild;
-  lbl.style.left=left<100?'0':left>w-100?'auto':'50%';lbl.style.right=left>w-100?'0':'auto';lbl.style.transform=(left<100||left>w-100)?'none':'translateX(-50%)';
-  if(Math.abs(left-x)+Math.abs(top-y)>2){
-   let c=priceColor(a.h.price);lines+='<path d="M'+x+' '+y+'L'+left+' '+top+'" fill="none" stroke="'+c+'" stroke-opacity=".65" stroke-width="1.3"/><circle cx="'+x+'" cy="'+y+'" r="3.5" fill="'+c+'" stroke="white" stroke-width="1.4"/>';
-  }
- }
- $('leaders').innerHTML=lines;
+ captions();
 }
-let failCount=0,loaded=0;
-function styleMode(full){
- live=full;toggle('street',live);toggle('simple',!live);
- $('credit').innerHTML=live?'示意点位 · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a>':'示意点位 · 环线仅供参考 · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OSM</a>';
- $('tiles').replaceChildren();failCount=0;loaded=0;paint();
-}
-function drawTiles(w,h,s){
- let level=Math.round(z),n=2**level,ts=360*s/n;
- const u=(cx+180)/360*n-w/2/ts,v=(180-cy)/360*n-h/2/ts;
- let keep=new Set();
- for(let xx=Math.floor(u);xx<u+w/ts;xx++)for(let yy=Math.floor(v);yy<v+h/ts;yy++){
-  let name='t'+level+'_'+xx+'_'+yy;keep.add(name);
-  let el=$(name);
-  if(!el){el=new Image();el.alt='';el.id=name;el.draggable=false;el.onload=()=>{if(el.isConnected){loaded++;el.style.opacity=1}};
-   el.onerror=()=>{if(live&&el.isConnected&&++failCount>=4&&!loaded){styleMode(false);notify('街道图暂时无法加载，已恢复环线示意图')}};
-   el.src='https://tile.openstreetmap.org/'+level+'/'+xx+'/'+yy+'.png';$('tiles').appendChild(el)}
-  el.style.width=el.style.height=(ts+.45)+'px';el.style.left=(xx-u)*ts+'px';el.style.top=(yy-v)*ts+'px';
+// Compare world pixels at one zoom level. Panning never moves, merges or relabels a point.
+function captions(){
+ if(!view||!pins.size)return;
+ const z=view.getZoom(),occupied=[],show=btnOn('labels');
+ const points=rows.map(x=>({x,p:view.project(pos(x),z),el:pins.get(x.id)?.getElement()})).filter(t=>t.el);
+ points.sort((a,b)=>(b.x.id===selected?.id)-(a.x.id===selected?.id)||a.x.rank-b.x.rank||a.x.id-b.x.id);
+ for(const {x,p,el} of points){
+  const active=x.id===selected?.id;
+  el.classList.toggle('active',active);
+  el.setAttribute('aria-pressed',String(active));
+  const w=(small()?29:34)+(x.h.price%1?9:0)+(x.h.sourceType==='参考起价'?6:0)+(favored(x)?7:0);
+  const hide=!active&&(!show||occupied.some(r=>Math.abs(r.p.x-p.x)<r.w+w+4&&Math.abs(r.p.y-p.y)<31)
+   ||points.some(q=>q.x.id!==x.id&&Math.abs(q.p.x-p.x)<w+6&&q.p.y<p.y-3&&q.p.y>p.y-43));
+  el.classList.toggle('compact',hide);
+  if(!hide)occupied.push({p,w});
  }
- for(let el of [...$('tiles').children])if(!keep.has(el.id))el.remove()
 }
-$('simple').onclick=()=>styleMode(false);
-$('street').onclick=()=>{if(location.protocol==='file:'){notify('街道底图需要在网页上打开，可在详情中使用高德查位置');return}if(!live){styleMode(true);if(selected&&z<14.1){z=14.1;paint()}}};
-$('fit').onclick=()=>{if(selected)closeDetail(false);fit()};$('plus').onclick=()=>zoom(.65);$('minus').onclick=()=>zoom(-.65);
-function pan(x,y){cx=clamp(cx-x/scale(),121.3,121.69);cy=clamp(cy+y/scale(),merc(31.08),merc(31.39));cancelAnimationFrame(drawID);drawID=requestAnimationFrame(()=>paint())}
-map.addEventListener('keydown',e=>{let k=e.key;if(k==='+'||k==='=')zoom(.6);else if(k==='-')zoom(-.6);else if(k.startsWith('Arrow')){e.preventDefault();pan(k==='ArrowLeft'?70:k==='ArrowRight'?-70:0,k==='ArrowUp'?70:k==='ArrowDown'?-70:0)}});
-map.addEventListener('wheel',e=>{e.preventDefault();let r=map.getBoundingClientRect();zoom(clamp(-e.deltaY*.0028,-.6,.6),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-const fingers=new Map();
-function dist(){let [a,b]=fingers.values();return a&&b?Math.hypot(a[0]-b[0],a[1]-b[1]):0}
-map.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.float')||e.button!==0)return;map.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY]);map.classList.add('drag')});
-map.addEventListener('pointermove',e=>{
- if(!fingers.has(e.pointerId))return;let old=dist(),o=fingers.get(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY]);
- if(fingers.size===1)pan(e.clientX-o[0],e.clientY-o[1]);else if(old>2&&dist()>2)zoom(Math.log2(dist()/old));
-});
-for(const evt of ['pointerup','pointercancel','lostpointercapture'])map.addEventListener(evt,e=>{fingers.delete(e.pointerId);if(!fingers.size)map.classList.remove('drag')});
-window.addEventListener('resize',()=>{if(selected)paint();else fit()});
+function nearby(x){
+ if(!view)return '';
+ const a=view.project(pos(x));
+ const close=rows.filter(y=>x.id!==y.id&&view.project(pos(y)).distanceTo(a)<25).sort((a,b)=>a.id-b.id);
+ if(!close.length)return '';
+ return '<div class="neighbours">附近小区 '+close.map(y=>'<button data-near="'+y.id+'">'+y.name+'</button>').join('')+'</div>';
+}
+function focusPlace(x){
+ if(!view)return;
+ syncSize();
+ view.setView(pos(x),Math.max(view.getZoom(),x.approx?15:16),{animate:false});
+ captions();
+}
 function deep(){try{const name=decodeURIComponent(location.hash.slice(1)),x=DATA.find(y=>y.name===name);if(x){if(!rows.some(y=>y.id===x.id))reset();choose(x.id)}else if(selected)closeDetail()}catch{}}
 window.addEventListener('hashchange',deep);
-styleMode(false);render();deep();
+initView();render();deep();if(tiles)tiles.addTo(view);
 
 </script></body></html>
