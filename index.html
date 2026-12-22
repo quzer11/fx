@@ -1003,7 +1003,7 @@ async function loadLocalMap(){
   const canvas=L.canvas({pane:'localRoadPane',padding:.2});
   const decode=decodeLocal;
   localMap=L.layerGroup();localMinor=L.layerGroup();localStations=L.layerGroup();localLabels=L.layerGroup();labelData=data.roadnames||[];stationData=data.stations||[];
-  const areaCanvas=L.canvas({pane:'localAreaPane',padding:.2});for(const key of ['park','water']){const polys=data.polygons?.[key];if(polys?.length)L.polygon(polys.map(poly=>poly.map(decode)),{renderer:areaCanvas,pane:'localAreaPane',stroke:false,fillColor:key==='park'?'#bfdfc1':'#a5d1e4',fillOpacity:.94,interactive:false,smoothFactor:1.2}).addTo(localMap);}
+  const areaCanvas=L.canvas({pane:'localAreaPane',padding:.2});for(const key of ['park','water']){const polys=data.polygons?.[key];if(polys?.length)L.polygon(polys.map(poly=>poly.filter(ring=>Array.isArray(ring)&&ring.length>=8&&ring.every(Number.isFinite)).map(decode)).filter(poly=>poly.length),{renderer:areaCanvas,pane:'localAreaPane',stroke:false,fillColor:key==='park'?'#bfdfc1':'#a5d1e4',fillOpacity:.94,interactive:false,smoothFactor:1.2}).addTo(localMap);}
   const styles={water:{color:'#99cfe1',weight:1.4,opacity:.75},rail:{color:'#a18dc0',weight:1.5,opacity:.75,dashArray:'4 5'},tertiary:{color:'#ffffff',weight:1.5,opacity:.95},secondary:{color:'#fff',weight:2.4,opacity:.95},primary:{color:'#efd59b',weight:3,opacity:.97},express:{color:'#e2b765',weight:3.7,opacity:.98}};
   for(const key of ['water','tertiary','secondary','primary','express','rail']){
    if(!Array.isArray(data.layers[key]))continue;
@@ -1016,7 +1016,7 @@ async function loadLocalMap(){
   }
   $('localstatus').textContent='本地真实路网 · OSM '+data.date;
   localVisibility();
- }catch(e){$('localstatus').textContent='本地路网暂不可用 · 点位仍可查看';}
+ }catch(e){console.warn('Local basemap rendering:',e);$('localstatus').textContent='本地路网暂不可用 · 点位仍可查看';}
 }
 function setStreet(on,message){
  if(!view||!tiles)return;
