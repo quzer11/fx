@@ -1,0 +1,103 @@
+name: Build Shanghai offline basemap
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build-shanghai-basemap.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Download dated public OSM extract
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq osmium-tool
+          curl --fail --location --retry 2 --max-time 120 'https://download.geofabrik.de/asia/china/shanghai/shanghai-261221.osm.pbf' -o /tmp/shanghai.osm.pbf
+          osmium extract -b 121.35,31.11,121.65,31.33 -s complete_ways /tmp/shanghai.osm.pbf -o /tmp/center.osm.pbf
+          osmium tags-filter /tmp/center.osm.pbf w/highway=motorway,trunk,primary,secondary,tertiary,motorway_link,trunk_link,primary_link w/waterway=river,canal w/railway=subway,light_rail n/railway=station n/station=subway -o /tmp/roads.osm.pbf
+          osmium export /tmp/roads.osm.pbf -f geojsonseq --geometry-types=linestring,point -o /tmp/roads.geojsonseq
+      - name: Generate compact local map
+        run: |
+          mkdir -p basemap
+          python3 - <<'PY'
+          import json,math
+          from collections import defaultdict
+          from pathlib import Path
+          def simplify(points,tol):
+              if len(points)<=2:return points
+              x,y=points[0];X,Y=points[-1];dx=X-x;dy=Y-y;den=dx*dx+dy*dy
+              best=0;idx=0
+              for i,(a,b) in enumerate(points[1:-1],1):
+                  t=max(0,min(1,((a-x)*dx+(b-y)*dy)/den)) if den else 0
+                  dist=(a-x-t*dx)**2+(b-y-t*dy)**2
+                  if dist>best:best=dist;idx=i
+              if best<=tol*tol:return [points[0],points[-1]]
+              return simplify(points[:idx+1],tol)[:-1]+simplify(points[idx:],tol)
+          layers=defaultdict(list)
+          stations=[]
+          seen=set()
+          for line in open('/tmp/roads.geojsonseq',encoding='utf-8'):
+              raw=line.strip().lstrip('\x1e')
+              if not raw:continue
+              obj=json.loads(raw)
+              prop=obj.get('properties') or {}
+              geo=obj.get('geometry') or {}
+              typ=geo.get('type');coords=geo.get('coordinates',[])
+              if typ=='Point':
+                  name=prop.get('name:zh') or prop.get('name')
+                  if not name or not (prop.get('station')=='subway' or prop.get('railway')=='station'):continue
+                  lon,lat=coords[:2]
+                  if not (121.35<=lon<=121.65 and 31.11<=lat<=31.33):continue
+                  key=(name,round(lat,3),round(lon,3))
+                  if key in seen:continue
+                  seen.add(key);stations.append([round(lat,5),round(lon,5),name])
+                  continue
+              if typ!='LineString' or len(coords)<2:continue
+              h=prop.get('highway','')
+              if h in ('motorway','trunk','motorway_link','trunk_link'): layer='express'
+              elif h in ('primary','primary_link'):layer='primary'
+              elif h=='secondary':layer='secondary'
+              elif h=='tertiary':layer='tertiary'
+              elif prop.get('waterway') in ('river','canal'):layer='water'
+              elif prop.get('railway') in ('subway','light_rail'):layer='rail'
+              else:continue
+              pts=simplify([(c[0],c[1]) for c in coords],0.000045 if layer in ('water','rail') else 0.000065)
+              compact=[]
+              for a,b in pts:
+                  # Integer 1e-5 degrees, delta-coded for smaller gzip transfer.
+                  v=[round(b*100000),round(a*100000)]
+                  if not compact or v!=compact[-1]:compact.append(v)
+              if len(compact)<2:continue
+              flat=compact[0].copy()
+              for prev,cur in zip(compact,compact[1:]):
+                  flat.extend([cur[0]-prev[0],cur[1]-prev[1]])
+              layers[layer].append(flat)
+          assert len(layers['primary'])>50 and len(layers['express'])>20 and len(stations)>20, 'Unexpected empty extract'
+          payload={'schema':1,'date':'2026-12-21','source':'Geofabrik Shanghai extract / OpenStreetMap contributors','license':'ODbL-1.0','layers':dict(layers),'stations':stations}
+          p=Path('basemap/shanghai.json')
+          p.write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+          assert p.stat().st_size<5000000, 'Basemap too large'
+          print('bytes',p.stat().st_size,'layers',{k:len(v) for k,v in layers.items()},'stations',len(stations))
+          PY
+          cat > basemap/README.md <<'EOF'
+          # Shanghai basemap extract
+          Map data © OpenStreetMap contributors, available under the Open Database License (ODbL) 1.0.
+          License: https://opendatacommons.org/licenses/odbl/1-0/
+          Attribution: https://www.openstreetmap.org/copyright
+          Source: https://download.geofabrik.de/asia/china/shanghai/shanghai-261221.osm.pbf
+          This derived, simplified database contains selected road and waterway centerlines, rail lines and station points in the Shanghai central-city extent. WGS84. Coordinates are rounded to 1e-5 degrees; each line starts with absolute latitude/longitude integers, then alternating latitude/longitude deltas. The source database and this derivative are offered under ODbL 1.0. This is not a complete street-navigation map.
+          EOF
+      - name: Save generated map data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add basemap/shanghai.json basemap/README.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Generate public offline Shanghai basemap from OSM'
+          git pull --rebase origin main
+          git push origin HEAD:main
