@@ -746,20 +746,20 @@ dialog{max-width:min(470px,90vw);border:0;border-radius:18px;padding:24px;box-sh
 <div id="map" role="region" aria-label="上海小区街道地图">
 <div id="canvas" tabindex="0" aria-label="拖动地图或按方向键平移，加减号缩放，点选小区查看户型与报价"></div>
 <div class="float tools" role="group" aria-label="地图显示">
-<button id="street" class="on" aria-pressed="true" title="切换联网街道底图">街道</button>
+<button id="street" aria-pressed="false" title="可选联网街道底图">详细街道</button>
 <button id="labels" class="on" aria-pressed="true" title="显示或收起价格">价格</button>
 <button id="rings" class="on" aria-pressed="true" title="内环高架和中环路，放大看街道时自动收起">内环 / 中环</button>
 </div>
 <div class="float" id="maperror" role="status" hidden><span id="mapmsg">部分街道地图暂未加载</span><button id="retry">加载街道</button></div>
 <div class="north">N<svg viewBox="0 0 24 28"><path d="M12 1 L21 27 L12 21 L3 27Z" fill="#fff" stroke="#54726c"/><path d="M12 1L12 21L3 27Z" fill="#315d55"/></svg></div>
 <div class="float zoom"><button id="fit" title="查看全部结果" aria-label="查看全部结果"><i data-i="fit"></i></button><button id="plus" aria-label="放大"><i data-i="plus"></i></button><button id="minus" aria-label="缩小"><i data-i="minus"></i></button></div>
-<div class="float legend"><span class="key" style="--color:var(--green)"><i></i>≤1000 万</span><span class="key" style="--color:var(--purple)"><i></i>1000–1100 万</span><span class="key" style="--color:var(--orange)"><i></i>＞1100 万</span><span class="key approxkey"><i></i>约略位置</span></div><div class="attrib" id="credit"><a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 贡献者</a></div>
+<div class="float legend"><span class="key" style="--color:var(--green)"><i></i>≤1000 万</span><span class="key" style="--color:var(--purple)"><i></i>1000–1100 万</span><span class="key" style="--color:var(--orange)"><i></i>＞1100 万</span><span class="key approxkey"><i></i>约略位置</span><span class="key" id="localstatus">本地路网加载中</span></div><div class="attrib" id="credit"><a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 贡献者</a> · <a href="./basemap/README.md" target="_blank" rel="noopener">本地数据 / ODbL</a></div>
 </div><button class="mobile switch" id="switch"></button></main>
 <dialog id="guide"><div class="spread"><h2>选房说明</h2><button id="dismiss" class="close" aria-label="关闭"><i data-i="x"></i></button></div>
 <p><strong>2026 年 12 月 22 日更新</strong><br>范围为上海中环内，建筑面积至少 110㎡、至少三房。根据能查到的公开样本筛选，未覆盖全部小区或实时库存。静安府位于中环外侧，未纳入本图。</p>
 <p><strong>优先匹配</strong>　总价不超过 1100 万、2016 年起建成、至少双卫的二手房。其余样本可作楼龄、卫数、总价或新房对照。地图价格为当前筛选下每个小区的最低样本报价，单位为万元。挂牌价和新房历史公示价均不代表成交价，不含另计的税费、车位及装修。</p>
 <p><strong>地图怎么看</strong>　圆点对应固定位置。实心点为小区参考点，空心点表示只能定位到附近。缩小时，密集区域只显示圆点。点圆点或价格查看户型，也可以点“价格”收起标签。点列表直接放大到小区，点地图右侧的取景框回到全部结果。</p>
-<p><strong>街道与环线</strong>　街道地图需联网，若加载超时自动停用街道图层，仍可按实际坐标查看点位和环线，或点击“街道”重试。橙线沿内环高架，绿线沿中环路。个别桥隧和路段未显示，放大看街道时环线自动收起。地图不区分出入口或具体楼栋，出行前请用详情中的高德地图核对地址。</p>
+<p><strong>街道与环线</strong>　默认加载本站提供的真实上海路网和车站数据（OSM 2026-12-21），不需要地图 API Key。可选“详细街道”联网图层，若加载超时则回到本地地图。当地地图是简化路网，不含所有巷道或建筑。橙线沿内环高架，绿线沿中环路。个别桥隧和路段未显示，放大看街道时环线自动收起。地图不区分出入口或具体楼栋，出行前请用详情中的高德地图核对地址。</p>
 <p><strong>核验顺序</strong>　先查在售状态、原始户型及产权，再实测到站路线、噪声、楼间距和采光。部分来源为检索列表，可能更新或下架，按小区和面积核对。收藏仅保存在本机浏览器。</p>
 <p class="sub">街道、环线路段及部分地标数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a> · <a href="https://mapcarta.com/zh/" target="_blank" rel="noopener">Mapcarta</a></p></dialog>
 <div id="hint" class="hint" role="status" hidden></div>
@@ -892,7 +892,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected&&!$('guide
 // Each address has one geographic anchor. Only Leaflet positions the anchor.
 const pos=x=>[x.lat,x.lng];
 const pins=new Map();
-let view,tiles,roads,previousWidth,previousHeight,selectedFromMap=false,tileTimer,tileLoaded=0;
+let view,tiles,roads,previousWidth,previousHeight,selectedFromMap=false,tileTimer,tileLoaded=0,localMap,localMinor,localStations;
 function initView(){
  if(!window.L){$('mapmsg').textContent='地图组件加载失败，仍可浏览列表';$('maperror').hidden=false;$('retry').onclick=()=>location.reload();return}
  view=L.map('canvas',{
@@ -907,7 +907,7 @@ function initView(){
  function checkTiles(){
   clearTimeout(tileTimer);
   if(!view.hasLayer(tiles))return;
-  if(!tileLoaded){setStreet(false,'街道底图不可用，已切换至坐标与环线模式');return;}
+  if(!tileLoaded){setStreet(false,'街道底图不可用，已返回本地地图');return;}
   const images=[...$('canvas').querySelectorAll('.leaflet-tile')];
   const bad=images.filter(img=>img.complete&&!img.naturalWidth).length;
   $('maperror').hidden=!bad;
@@ -917,7 +917,7 @@ function initView(){
   .on('load',checkTiles).on('loading',()=>{
    tileLoaded=0; clearTimeout(tileTimer);
    $('maperror').hidden=true;
-   tileTimer=setTimeout(()=>{if(view.hasLayer(tiles)&&!tileLoaded)setStreet(false,'街道底图加载超时，已切换至坐标与环线模式');},5000);
+   tileTimer=setTimeout(()=>{if(view.hasLayer(tiles)&&!tileLoaded)setStreet(false,'街道底图加载超时，已返回本地地图');},5000);
   });
  $('street').onclick=()=>setStreet(!view.hasLayer(tiles));
  $('retry').onclick=()=>setStreet(true);
@@ -925,7 +925,7 @@ function initView(){
  for(const [key,color] of [['inner','#cb6329'],['middle','#057e75']]){
   L.polyline(RINGS[key],{interactive:false,weight:3,color,opacity:.82,lineJoin:'round',lineCap:'round'}).addTo(roads);
  }
- view.on('zoomend',()=>{ringVisibility();captions()});
+ view.on('zoomend',()=>{ringVisibility();localVisibility();captions()});
  // Use the same center before and after changes to the visible map container.
  previousWidth=$('canvas').clientWidth;previousHeight=$('canvas').clientHeight;
  if(window.ResizeObserver)new ResizeObserver(syncSize).observe($('canvas'));
@@ -943,12 +943,45 @@ function syncSize(){
  view.invalidateSize({animate:false,pan:true});
  captions();
 }
+function localVisibility(){
+ if(!view||!localMap)return;
+ const external=!!tiles&&view.hasLayer(tiles);
+ if(external){if(view.hasLayer(localMap))view.removeLayer(localMap);if(localMinor&&view.hasLayer(localMinor))view.removeLayer(localMinor);if(localStations&&view.hasLayer(localStations))view.removeLayer(localStations);return;}
+ if(!view.hasLayer(localMap))localMap.addTo(view);
+ if(localMinor){if(view.getZoom()>=13){if(!view.hasLayer(localMinor))localMinor.addTo(view);}else if(view.hasLayer(localMinor))view.removeLayer(localMinor);}
+ if(localStations){if(view.getZoom()>=12.5){if(!view.hasLayer(localStations))localStations.addTo(view);}else if(view.hasLayer(localStations))view.removeLayer(localStations);}
+}
+async function loadLocalMap(){
+ if(!view)return;
+ try{
+  const response=await fetch('./basemap/shanghai.json');
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const data=await response.json();
+  if(data.schema!==1||!data.layers?.primary?.length||!data.stations?.length)throw Error('Bad basemap data');
+  const pane=view.createPane('localRoadPane');pane.style.zIndex=250;pane.style.pointerEvents='none';
+  const canvas=L.canvas({pane:'localRoadPane',padding:.2});
+  const decode=flat=>{let a=flat[0],b=flat[1],p=[[a/1e5,b/1e5]];for(let i=2;i<flat.length;i+=2){a+=flat[i];b+=flat[i+1];p.push([a/1e5,b/1e5]);}return p;};
+  localMap=L.layerGroup();localMinor=L.layerGroup();localStations=L.layerGroup();
+  const styles={water:{color:'#73b6cc',weight:3,opacity:.83},rail:{color:'#8775a8',weight:1.6,opacity:.75,dashArray:'5 4'},tertiary:{color:'#c7cec8',weight:1,opacity:.87},secondary:{color:'#b4bdb1',weight:1.3,opacity:.9},primary:{color:'#d4be89',weight:2.2,opacity:.95},express:{color:'#c49a52',weight:2.8,opacity:.95}};
+  for(const key of ['water','tertiary','secondary','primary','express','rail']){
+   if(!Array.isArray(data.layers[key]))continue;
+   L.polyline(data.layers[key].map(decode),{...styles[key],renderer:canvas,pane:'localRoadPane',smoothFactor:1.4,interactive:false}).addTo(key==='tertiary'?localMinor:localMap);
+  }
+  const stationCanvas=L.canvas({padding:.1});
+  for(const [lat,lng,name] of data.stations){
+   const tip=document.createElement('span');tip.textContent=name;
+   L.circleMarker([lat,lng],{radius:3,color:'#7159a2',weight:1,fillColor:'#fff',fillOpacity:1,renderer:stationCanvas}).bindTooltip(tip,{direction:'top',offset:[0,-2]}).addTo(localStations);
+  }
+  $('localstatus').textContent='本地真实路网 · OSM '+data.date;
+  localVisibility();
+ }catch(e){$('localstatus').textContent='本地路网暂不可用 · 点位仍可查看';}
+}
 function setStreet(on,message){
  if(!view||!tiles)return;
  clearTimeout(tileTimer);
  if(on){toggle('street',true);$('maperror').hidden=true;if(view.hasLayer(tiles))tiles.redraw();else tiles.addTo(view);}
- else{if(view.hasLayer(tiles))view.removeLayer(tiles);toggle('street',false);$('mapmsg').textContent=message||'已关闭联网街道，房源点位与环线仍可查看';$('maperror').hidden=false;}
- ringVisibility();
+ else{if(view.hasLayer(tiles))view.removeLayer(tiles);toggle('street',false);$('mapmsg').textContent=message||'已关闭联网详细街道，使用本地地图';$('maperror').hidden=false;}
+ ringVisibility();localVisibility();
 }
 function ringVisibility(){
  if(!view)return;
@@ -1026,6 +1059,6 @@ function focusPlace(x){
 }
 function deep(){try{const name=decodeURIComponent(location.hash.slice(1)),x=DATA.find(y=>y.name===name);if(x){if(!rows.some(y=>y.id===x.id))reset();choose(x.id)}else if(selected)closeDetail()}catch{}}
 window.addEventListener('hashchange',deep);
-initView();render();deep();if(tiles)setStreet(true);
+initView();render();deep();if(tiles){toggle('street',false);loadLocalMap();}
 
 </script></body></html>
