@@ -116,19 +116,11 @@ jobs:
           print('polygons', {k:len(v) for k,v in polygons.items()},'minor',len(minor),'places',len(places),'roadnames',len(roadnames),'detail bytes',detail.stat().st_size)
           print('bytes',p.stat().st_size,'layers',{k:len(v) for k,v in layers.items()},'stations',len(stations))
           PY
-          cat > basemap/README.md <<'EOF'
-          # Shanghai basemap extract
-          Map data © OpenStreetMap contributors, available under the Open Database License (ODbL) 1.0.
-          License: https://opendatacommons.org/licenses/odbl/1-0/
-          Attribution: https://www.openstreetmap.org/copyright
-          Source: https://download.geofabrik.de/asia/china/shanghai/shanghai-261221.osm.pbf
-          This derived, simplified database contains selected road and waterway centerlines, rail lines, station points, water and park polygons, road names, named neighborhoods, and additional local road detail in the expanded Shanghai central-city extent. WGS84. Coordinates are rounded to 1e-5 degrees; each line starts with absolute latitude/longitude integers, then alternating latitude/longitude deltas. The source database and this derivative are offered under ODbL 1.0. This is not a complete street-navigation map.
-          EOF
       - name: Save generated map data
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add basemap/shanghai.json basemap/detail.json basemap/places.json basemap/README.md
+          git add basemap/shanghai.json basemap/detail.json basemap/places.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Generate public offline Shanghai basemap from OSM'
           git pull --rebase origin main
