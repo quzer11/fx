@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#123e39">
-<meta name="description" content="按区域、面积和挂牌总价探索上海中环及附近三房，800–1500万、2015年起，查看小区、户型、地铁和原始报价。">
+<meta name="description" content="按区域、面积和挂牌总价探索上海中环及附近三房，800–1500万、2010年起，查看小区、户型、地铁和原始报价。">
 <title>上海好房地图 · FX</title>
 <style>
 /* required styles */
@@ -746,12 +746,12 @@ aside{width:clamp(330px,32vw,438px);background:#f2f5f4;border-right-color:#c9d5d
 
 </style></head>
 <body>
-<header><a href="#" class="brand" style="color:inherit;text-decoration:none" id="home"><svg class="logo" viewBox="0 0 40 40" fill="none"><path d="M20 38S4.8 23 4.8 15.5A15.2 15.2 0 0135.2 16C35 24 20 38 20 38" fill="#a5f3cd"/><path d="M12 21V10h8m-8 5.5h6m3.5-2L28 21m0-7.5L21.5 21" stroke="#103e38" stroke-width="3" stroke-linecap="round"/></svg><h1>上海好房地图 <span class="brand-mini">FX</span></h1></a><div class="tagline">三房 · 800–1500万 · 2015年起 · 中环及附近</div><div class="push date">2026.12.22 更新</div><button id="fave" class="headbtn" aria-pressed="false"><i data-i="star"></i>收藏 <span id="favcount">0</span></button><button id="info" class="headbtn" aria-label="查看筛选说明"><i data-i="info"></i><span class="noPhone">选房说明</span></button></header>
+<header><a href="#" class="brand" style="color:inherit;text-decoration:none" id="home"><svg class="logo" viewBox="0 0 40 40" fill="none"><path d="M20 38S4.8 23 4.8 15.5A15.2 15.2 0 0135.2 16C35 24 20 38 20 38" fill="#a5f3cd"/><path d="M12 21V10h8m-8 5.5h6m3.5-2L28 21m0-7.5L21.5 21" stroke="#103e38" stroke-width="3" stroke-linecap="round"/></svg><h1>上海好房地图 <span class="brand-mini">FX</span></h1></a><div class="tagline">三房 · 800–1500万 · 2010年起 · 中环及附近</div><div class="push date">2026.12.22 更新</div><button id="fave" class="headbtn" aria-pressed="false"><i data-i="star"></i>收藏 <span id="favcount">0</span></button><button id="info" class="headbtn" aria-label="查看筛选说明"><i data-i="info"></i><span class="noPhone">选房说明</span></button></header>
 <div class="bar" aria-label="筛选条件"><label class="search"><i data-i="search"></i><input type="search" id="query" aria-label="搜索小区、板块、地铁" placeholder="小区、板块、地铁"></label>
 <select id="dist" aria-label="区域"><option value="">全部区域</option></select>
 <select id="minprice" aria-label="最低总价"><option value="800">800万起</option><option value="1000">1000万起</option><option value="1200">1200万起</option></select><select id="budget" aria-label="总价上限"><option value="1500">1500万以内</option><option value="1000">1000万以内</option><option value="1100">1100万以内</option><option value="1200">1200万以内</option><option value="1300">1300万以内</option><option value="1400">1400万以内</option></select>
 <select id="size" aria-label="最低建筑面积"><option value="0">不限面积</option><option value="90">90㎡ 以上</option><option value="100">100㎡ 以上</option><option value="110">110㎡ 以上</option><option value="120">120㎡ 以上</option><option value="130">130㎡ 以上</option><option value="140">140㎡ 以上</option></select>
-<select id="yearmin" aria-label="最早建成时间"><option value="2015">2015年起</option><option value="2018">2018年起</option><option value="2020">2020年起</option><option value="2023">2023年起</option></select><select id="ring" aria-label="环线"><option value="">中环及附近</option><option value="内环内">内环内</option><option value="内中环间">内中环之间</option><option value="中环外附近">中环外附近</option></select><button class="pill" id="preferred" aria-pressed="false">改善优先</button><button class="pill" id="two" aria-pressed="false">双卫</button><button class="pill" id="newonly" aria-pressed="false">新增</button><button id="clear" class="reset"><i data-i="refresh"></i>重置</button></div>
+<select id="yearmin" aria-label="最早建成时间"><option value="2010">2010年起</option><option value="2015">2015年起</option><option value="2018">2018年起</option><option value="2020">2020年起</option><option value="2023">2023年起</option></select><select id="ring" aria-label="环线"><option value="">中环及附近</option><option value="内环内">内环内</option><option value="内中环间">内中环之间</option><option value="中环外附近">中环外附近</option></select><button class="pill" id="preferred" aria-pressed="false">改善优先</button><button class="pill" id="two" aria-pressed="false">双卫</button><button class="pill" id="newonly" aria-pressed="false">新增</button><button id="clear" class="reset"><i data-i="refresh"></i>重置</button></div>
 <main id="main"><aside aria-label="小区列表和详情"><div id="summary" class="spread"><div><div id="count" class="count" aria-live="polite"></div><div class="sub" id="filtermsg"></div><div id="newsummary" class="summary-new"></div></div><select id="sort" aria-label="排序"><option value="match">综合排序</option><option value="new">新增优先</option><option value="price">总价从低到高</option><option value="unit">单价从低到高</option><option value="area">面积从大到小</option><option value="recent">楼龄从新到旧</option></select></div><div id="list"></div><div class="bottom">公开报价样本，非实时成交价。点击小区核对原始房源。</div><section id="detail" hidden></section></aside>
 <div id="map" role="region" aria-label="上海小区街道地图">
 <div id="canvas" tabindex="0" aria-label="拖动地图或按方向键平移，加减号缩放，点选小区查看户型与报价"></div>
@@ -766,7 +766,7 @@ aside{width:clamp(330px,32vw,438px);background:#f2f5f4;border-right-color:#c9d5d
 <div class="float legend"><span class="key" style="--color:var(--green)"><i></i>≤1000 万</span><span class="key" style="--color:var(--purple)"><i></i>1000–1250 万</span><span class="key" style="--color:var(--orange)"><i></i>1250–1500 万</span><span class="key approxkey"><i></i>约略位置</span><span class="key" id="localstatus">本地路网加载中</span></div><div class="attrib" id="credit"><a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 贡献者</a> · <a href="./basemap/LICENSE.md" target="_blank" rel="noopener">本地数据 / ODbL</a></div>
 </div><button class="mobile switch" id="switch"></button></main>
 <dialog id="guide"><div class="spread"><h2>选房说明</h2><button id="dismiss" class="close" aria-label="关闭"><i data-i="x"></i></button></div>
-<p><strong>2026 年 12 月 22 日更新</strong><br>范围为上海中环以内及附近，三房、800–1500万元、2015年及以后建成。不限制面积或卫数。未覆盖全部小区或实时库存；含较早挂牌和待核验样本。静安府等中环外附近小区单独标注。</p>
+<p><strong>2026 年 12 月 22 日更新</strong><br>范围为上海中环以内及附近，三房、800–1500万元、2010年及以后建成。不限制面积或卫数。未覆盖全部小区或实时库存；含较早挂牌和待核验样本。静安府等中环外附近小区单独标注。</p>
 <p><strong>改善优先</strong>　额外筛选至少110㎡、双卫的二手房。NEW指最近7天加入地图的样本，不等同于近日新挂牌。地图价格为当前筛选下每个小区的最低样本报价，单位为万元。挂牌价和新房历史公示价均不代表成交价，不含另计的税费、车位及装修。</p>
 <p><strong>地图怎么看</strong>　圆点对应固定位置。实心点为小区参考点，空心点表示只能定位到附近。缩小时，密集区域只显示圆点。点圆点或价格查看户型，也可以点“价格”收起标签。点列表直接放大到小区，点地图右侧的取景框回到全部结果。</p>
 <p><strong>街道与环线</strong>　默认加载本站提供的真实上海路网和车站数据（OSM 2026-12-21），不需要地图 API Key。可选“详细街道”联网图层，若加载超时则回到本地地图。地图包括实际道路、公园、水面、轨道、地铁站，放大自动加载细街道和名称；并非全部建筑或导航地图。橙线沿内环高架，绿线沿中环路。个别桥隧和路段未显示，放大看街道时环线自动收起。地图不区分出入口或具体楼栋，出行前请用详情中的高德地图核对地址。</p>
@@ -795,7 +795,7 @@ try{favorites=new Set(JSON.parse(localStorage.getItem('fx-faves')||'[]').filter(
 function notify(msg){$('hint').textContent=msg;$('hint').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('hint').hidden=true,3000)}
 const btnOn=id=>$(id).classList.contains('on'),toggle=(id,val)=>{$(id).classList.toggle('on',val);$(id).setAttribute('aria-pressed',String(val))};
 const fmt=n=>Number(n).toString(),unit=h=>(h.price/h.size).toFixed(2),layout=h=>h.rooms+'房'+(h.baths?h.baths+'卫':' · 卫数待核'),money=h=>'<span class="money">'+fmt(h.price)+'<small>万'+(h.sourceType==='参考起价'?'起':'')+'</small></span>';
-const good=(x,h)=>!x.kind&&h.rooms===3&&h.price>=800&&h.price<=1500&&x.year>=2015&&h.size>=110&&h.baths>=2;
+const good=(x,h)=>!x.kind&&h.rooms===3&&h.price>=800&&h.price<=1500&&x.year>=2010&&h.size>=110&&h.baths>=2;
 const isNew=h=>{if(!h.firstSeen)return false;const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'});const days=(Date.parse(today)-Date.parse(h.firstSeen))/86400000;return days>=0&&days<7};
 const newBadge=h=>isNew(h)?'<span class="new-label">NEW</span>':'';
 const year=x=>x.kind?'新房参考':'约'+x.year+'年';
