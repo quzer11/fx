@@ -669,6 +669,21 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		}
 	}
 
+
+/* Final handset layout: prevent desktop sidebar width overrides and reserve the navigation row. */
+@media(max-width:760px){
+ main#main{background:#f2f5f4}
+ main#main aside{width:100%!important;max-width:none!important;min-width:0!important;border-right:0}
+ main#main.selected aside{width:100%!important;left:0;right:0}
+ main#main.showlist aside{top:0;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));height:auto}
+ main#main.showlist #map{visibility:hidden}
+ main#main.showlist #list{padding-bottom:8px}
+ main#main.showlist .switch{bottom:calc(10px + env(safe-area-inset-bottom));min-width:calc(100% - 32px);border-radius:12px}
+ main#main.selected .detailBody{width:100%;min-width:0;padding-left:16px;padding-right:16px}
+ .card .brief{font-size:13px}.card .layout{font-size:14px}.card .sub{font-size:12px}.card h3{overflow-wrap:anywhere}
+ .detailBody .badge{font-size:13px}.detailBody .addr{font-size:14px}.dtop{padding:8px 12px}
+ .geo-pin .dot{outline-offset:2px}
+}
 </style>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#162f31;background:#fff;--ink:#143d3b;--light:#657c7d;--accent:#007967;--line:#e1e8e6;--green:#007c6b;--purple:#4f5aaa;--orange:#b45425;--paper:#f3f7f6;font-variant-numeric:tabular-nums}
@@ -897,7 +912,7 @@ function choose(id,hash=true,fromMap=false){
  $('main').classList.add('selected');$('main').classList.remove('showlist');$('list').inert=true;$('summary').inert=true;
  syncSize();
  if(view&&(!fromMap||small())){
-  const target=fromMap?view.getZoom():Math.max(view.getZoom(),x.approx?15:16);
+  const target=fromMap?view.getZoom():Math.max(view.getZoom(),x.approx?14:14.75);
   view.setView(pos(x),target,{animate:false});
  }
  captions();
@@ -1100,7 +1115,7 @@ function nearby(x){
 function focusPlace(x){
  if(!view)return;
  syncSize();
- view.setView(pos(x),Math.max(view.getZoom(),x.approx?15:16),{animate:false});
+ view.setView(pos(x),Math.max(view.getZoom(),x.approx?14:14.75),{animate:false});
  captions();
 }
 function deep(){try{const name=decodeURIComponent(location.hash.slice(1)),x=DATA.find(y=>y.name===name);if(x){if(!rows.some(y=>y.id===x.id))reset();choose(x.id)}else if(selected)closeDetail()}catch{}}
