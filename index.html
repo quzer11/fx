@@ -834,7 +834,7 @@ aside{width:clamp(330px,32vw,438px);background:#f2f5f4;border-right-color:#c9d5d
 <p><strong>改善优先</strong>　额外筛选至少110㎡、双卫的二手房。NEW指最近7天加入地图的样本，不等同于近日新挂牌。绿色为含符合筛选条件的链家官网挂牌的小区，显示其中最低链家报价；蓝色为其他来源，显示最低样本报价。链家价格优先直接显示。单位为万元。挂牌价和新房历史公示价均不代表成交价，不含另计的税费、车位及装修。</p>
 <p><strong>地图怎么看</strong>　圆点对应固定位置。实心点为小区参考点，空心点表示只能定位到附近。缩小时，密集区域只显示圆点。点圆点或价格查看户型，也可以点“价格”收起标签。点列表直接放大到小区，点地图右侧的取景框回到全部结果。</p>
 <p><strong>街道与环线</strong>　地图内置实际上海主要道路、黄浦江、公园、轨道和地铁站（OSM 2026-12-21），不调用外部地图接口，也不需要额外下载底图。橙线表示内环，绿线表示中环。地图仅供看房定位，非导航地图；出行前请通过详情中的高德地图核对地址。</p>
-<p><strong>核验顺序</strong>　先查在售状态、原始户型及产权，再实测到站路线、噪声、楼间距和采光。部分来源为检索列表，可能更新或下架，按小区和面积核对。收藏仅保存在本机浏览器。</p>
+<p><strong>核验顺序</strong>　先查在售状态、原始户型及产权，再实测到站路线、噪声、楼间距和采光。已确认撤牌、成交或失效的报价不再展示；无法确认是否仍在售的报价保留待核。部分来源为检索列表，按小区和面积核对。收藏仅保存在本机浏览器。</p>
 <p class="sub">街道、环线路段及部分地标数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a> · <a href="https://mapcarta.com/zh/" target="_blank" rel="noopener">Mapcarta</a></p></dialog>
 <div id="hint" class="hint" role="status" hidden></div>
 <script>
@@ -879,7 +879,7 @@ function filterData(){
  for(const x of DATA){
   if(x.kind||!(x.year>=y)||d&&x.district!==d||r&&x.ring!==r||btnOn('fave')&&!favored(x))continue;
   if(q&&![x.name,x.district,x.area,x.metro,x.address,x.ring].join(' ').toLowerCase().includes(q))continue;
-  let options=x.offers.filter(h=>h.rooms===3&&h.price>=m&&h.price<=b&&h.size>=a&&(!btnOn('two')||h.baths>=2)&&(!btnOn('preferred')||good(x,h))&&(!btnOn('newonly')||isNew(h))).sort((a,b)=>a.price-b.price);
+  let options=x.offers.filter(h=>h.status!=='inactive'&&h.rooms===3&&h.price>=m&&h.price<=b&&h.size>=a&&(!btnOn('two')||h.baths>=2)&&(!btnOn('preferred')||good(x,h))&&(!btnOn('newonly')||isNew(h))).sort((a,b)=>a.price-b.price);
   if(!options.length)continue;
   const h=options.find(isLianjia)||options[0],rank=options.some(h=>good(x,h))?0:options.some(h=>h.baths>=2)?1:2;
   result.push({...x,options,h,rank});
